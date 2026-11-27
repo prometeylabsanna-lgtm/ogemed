@@ -45,7 +45,7 @@ echo "==> Migrations"
 python manage.py migrate --noinput
 
 echo "==> Compile messages"
-python manage.py compilemessages -l uk -l ru 2>/dev/null || true
+python manage.py compilemessages --ignore .venv
 
 echo "==> Collect static"
 python manage.py collectstatic --noinput
