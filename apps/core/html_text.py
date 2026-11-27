@@ -8,13 +8,17 @@ from html.parser import HTMLParser
 from django.utils.html import escape, strip_tags
 from django.utils.safestring import SafeString, mark_safe
 
+from apps.core.i18n_urls import localize_urls_in_html
+
 RICH_FIELD_NAMES = frozenset(
     {
         "body",
         "body_uk",
         "body_ru",
+        "body_en",
         "description_uk",
         "description_ru",
+        "description_en",
     }
 )
 RICH_FIELD_BASES = frozenset({"body", "description"})
@@ -155,7 +159,7 @@ def sanitize_richtext(value: str | None) -> str:
 
 
 def richtext_html(value: str | None) -> SafeString:
-    return mark_safe(sanitize_richtext(value))
+    return mark_safe(localize_urls_in_html(sanitize_richtext(value)))
 
 
 def clean_field_value(field_name: str, value: str, *, single_line: bool) -> str:

@@ -77,3 +77,45 @@ class MediaCacheControlMiddleware:
             if "Cache-Control" not in response:
                 response["Cache-Control"] = "public, max-age=86400"
         return response
+
+
+class LocalizeInternalLinksMiddleware:
+    """Rewrite unprefixed in-site href/action/hx-* so /en/ and /ru/ stay in-language.
+
+    Does not change CMS/DB values. Skips admin, non-HTML, and language-switcher
+    ``next`` fields (those are ``value=``, not href/action).
+    """
+
+    def __init__(self, get_response):
+        self.get_response = get_response
+        self._admin_prefix = f"/{(getattr(settings, 'ADMIN_URL', 'admin') or 'admin').strip('/')}/"
+
+    def __call__(self, request):
+        response = self.get_response(request)
+        if request.path.startswith(self._admin_prefix):
+            return response
+        if getattr(response, "streaming", False):
+            return response
+        if response.status_code == 204:
+            return response
+        ctype = (response.get("Content-Type") or "").lower()
+        if "text/html" not in ctype and "application/xhtml+xml" not in ctype:
+            return response
+        content = response.content
+        if not content:
+            return response
+        try:
+            text = content.decode(response.charset or "utf-8")
+        except (LookupError, UnicodeDecodeError):
+            return response
+        from django.utils.translation import get_language
+        from apps.core.i18n_urls import localize_urls_in_html
+
+        language = (get_language() or getattr(request, "LANGUAGE_CODE", None) or "uk")[:2]
+        updated = localize_urls_in_html(text, language)
+        if updated != text:
+            response.content = updated.encode(response.charset or "utf-8")
+            if "Content-Length" in response:
+                response["Content-Length"] = str(len(response.content))
+        return response
+

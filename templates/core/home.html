@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load i18n static vstatic ogemed_content responsive_img %}
+{% load i18n static vstatic ogemed_content responsive_img i18n_urls %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% vstatic 'css/bundles/home.css' %}">
@@ -34,7 +34,7 @@
       <h1 class="home-hero__title">{{ slide.title }}</h1>
       {% if slide.subtitle %}<p class="home-hero__text">{{ slide.subtitle }}</p>{% endif %}
       {% if slide.cta_url %}
-      <a class="btn btn--primary" href="{{ slide.cta_url }}">{{ slide.cta_label }}</a>
+      <a class="btn btn--primary" href="{{ slide.cta_url|localize_url }}">{{ slide.cta_label }}</a>
       {% endif %}
     </div>
   </div>
@@ -85,7 +85,7 @@
       <h3 class="care-selection__title">{% block_text "home" "care_section_title" "Знайдіть свій ідеальний догляд" %}</h3>
       <p class="care-selection__subtitle">{% block_text "home" "care_section_text" "Оберіть категорію або бренд — і зберіть свою рутину." %}</p>
       <div class="care-selection__actions">
-        <a href="{{ care_cta_href }}" class="btn btn--primary care-selection__btn">
+        <a href="{{ care_cta_href|localize_url }}" class="btn btn--primary care-selection__btn">
           {% block_text "home" "care_cta_label" "До каталогу" %} <span class="arrow" aria-hidden="true">→</span>
         </a>
         <a href="{% url 'catalog:list' %}?skin_type=select" class="btn btn--secondary care-selection__btn">
