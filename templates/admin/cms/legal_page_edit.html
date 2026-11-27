@@ -34,6 +34,7 @@
       <div class="cms-lang-switch" data-cms-lang-switch role="group" aria-label="Мова полів">
         <button type="button" class="cms-lang-switch__btn is-active" data-cms-lang="uk">UA</button>
         <button type="button" class="cms-lang-switch__btn" data-cms-lang="ru">RU</button>
+        <button type="button" class="cms-lang-switch__btn" data-cms-lang="en">EN</button>
       </div>
       <a href="{{ preview_url }}" class="site-content-editor__preview border border-base-200 dark:border-base-700 text-font-default-light dark:text-font-default-dark hover:border-primary-500 dark:hover:border-primary-500 hover:bg-primary-50 dark:hover:bg-primary-500/10" target="_blank" rel="noopener noreferrer">
         Переглянути на сайті
@@ -65,7 +66,7 @@
         {% endif %}
         <div class="site-content-fieldset__fields">
           {% for field in fieldset_fields %}
-            <div class="cms-field-wrap{% if field.name|slice:'-3:' == '_ru' %} cms-lang-ru{% elif field.name|slice:'-3:' == '_uk' %} cms-lang-uk{% endif %}">
+            <div class="cms-field-wrap{% if field.name|slice:'-3:' == '_ru' %} cms-lang-ru{% elif field.name|slice:'-3:' == '_en' %} cms-lang-en{% elif field.name|slice:'-3:' == '_uk' %} cms-lang-uk{% endif %}">
               {% include "unfold/helpers/field.html" with field=field %}
             </div>
           {% endfor %}
@@ -107,6 +108,9 @@
               <div class="cms-lang-ru">{% include "unfold/helpers/field.html" with field=section_form.heading_ru %}</div>
               <div class="cms-lang-ru">{% include "unfold/helpers/field.html" with field=section_form.subheading_ru %}</div>
               <div class="cms-lang-ru">{% include "unfold/helpers/field.html" with field=section_form.body_ru %}</div>
+              <div class="cms-lang-en">{% include "unfold/helpers/field.html" with field=section_form.heading_en %}</div>
+              <div class="cms-lang-en">{% include "unfold/helpers/field.html" with field=section_form.subheading_en %}</div>
+              <div class="cms-lang-en">{% include "unfold/helpers/field.html" with field=section_form.body_en %}</div>
               {% if section_form.DELETE %}
               <label class="legal-sections-admin__delete">
                 {{ section_form.DELETE }}
@@ -131,6 +135,9 @@
               <div class="cms-lang-ru">{% include "unfold/helpers/field.html" with field=sections_formset.empty_form.heading_ru %}</div>
               <div class="cms-lang-ru">{% include "unfold/helpers/field.html" with field=sections_formset.empty_form.subheading_ru %}</div>
               <div class="cms-lang-ru">{% include "unfold/helpers/field.html" with field=sections_formset.empty_form.body_ru %}</div>
+              <div class="cms-lang-en">{% include "unfold/helpers/field.html" with field=sections_formset.empty_form.heading_en %}</div>
+              <div class="cms-lang-en">{% include "unfold/helpers/field.html" with field=sections_formset.empty_form.subheading_en %}</div>
+              <div class="cms-lang-en">{% include "unfold/helpers/field.html" with field=sections_formset.empty_form.body_en %}</div>
               {% if sections_formset.empty_form.DELETE %}
               <label class="legal-sections-admin__delete">
                 {{ sections_formset.empty_form.DELETE }}

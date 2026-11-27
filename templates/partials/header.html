@@ -212,6 +212,23 @@
                   hreflang="ru"
                 >RU</button>
               </form>
+              <span class="site-header__lang-sep" aria-hidden="true">|</span>
+              <form
+                class="site-header__lang-form"
+                action="{% url 'set_language' %}"
+                method="post"
+              >
+                {% csrf_token %}
+                <input type="hidden" name="next" value="{{ lang_urls.en }}">
+                <button
+                  type="submit"
+                  name="language"
+                  value="en"
+                  class="site-header__lang-link{% if LANGUAGE_CODE == 'en' %} is-active{% endif %}"
+                  lang="en"
+                  hreflang="en"
+                >EN</button>
+              </form>
             </div>
 
             <button
@@ -313,6 +330,18 @@
                 class="site-header__lang-link{% if LANGUAGE_CODE == 'ru' %} is-active{% endif %}"
                 lang="ru"
               >RU</button>
+            </form>
+            <span aria-hidden="true">|</span>
+            <form class="site-header__lang-form" action="{% url 'set_language' %}" method="post">
+              {% csrf_token %}
+              <input type="hidden" name="next" value="{{ lang_urls.en }}">
+              <button
+                type="submit"
+                name="language"
+                value="en"
+                class="site-header__lang-link{% if LANGUAGE_CODE == 'en' %} is-active{% endif %}"
+                lang="en"
+              >EN</button>
             </form>
           </div>
           {% if site_settings.phone or site_settings.phone_2 %}

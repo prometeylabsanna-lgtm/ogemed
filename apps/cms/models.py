@@ -5,6 +5,7 @@ from django.utils.translation import get_language, gettext_lazy as _
 
 from apps.core.fields import OptimizedImageField
 from apps.core.html_text import plain_text
+from apps.core.mixins import pick_localized
 from apps.core.image_processing import MAX_SIDE_HERO
 
 from .about_content import AboutContent  # noqa: F401
@@ -22,8 +23,10 @@ class CMSPage(models.Model):
     )
     title_uk = models.CharField(_("Заголовок (UK)"), max_length=255)
     title_ru = models.CharField(_("Заголовок (RU)"), max_length=255, blank=True)
+    title_en = models.CharField(_("Заголовок (EN)"), max_length=255, blank=True)
     body_uk = models.TextField(_("Текст (UK)"), blank=True)
     body_ru = models.TextField(_("Текст (RU)"), blank=True)
+    body_en = models.TextField(_("Текст (EN)"), blank=True)
     is_published = models.BooleanField(_("Опубліковано"), default=True)
     sort_order = models.PositiveIntegerField(_("Порядок"), default=0)
     created_at = models.DateTimeField(auto_now_add=True)
@@ -39,17 +42,11 @@ class CMSPage(models.Model):
 
     @property
     def title(self) -> str:
-        lang = (get_language() or "uk")[:2]
-        if lang == "ru" and self.title_ru:
-            return plain_text(self.title_ru)
-        return plain_text(self.title_uk)
+        return plain_text(pick_localized(self, "title"))
 
     @property
     def body(self) -> str:
-        lang = (get_language() or "uk")[:2]
-        if lang == "ru" and self.body_ru:
-            return self.body_ru
-        return self.body_uk
+        return pick_localized(self, "body")
 
     def get_absolute_url(self) -> str:
         key_to_name = {
@@ -77,13 +74,18 @@ class CMSPage(models.Model):
 class HeroSlide(models.Model):
     title_uk = models.CharField(_("Заголовок (UK)"), max_length=255)
     title_ru = models.CharField(_("Заголовок (RU)"), max_length=255, blank=True)
+    title_en = models.CharField(_("Заголовок (EN)"), max_length=255, blank=True)
     subtitle_uk = models.CharField(_("Підзаголовок (UK)"), max_length=255, blank=True)
     subtitle_ru = models.CharField(_("Підзаголовок (RU)"), max_length=255, blank=True)
+    subtitle_en = models.CharField(_("Підзаголовок (EN)"), max_length=255, blank=True)
     cta_label_uk = models.CharField(
         _("Текст кнопки (UK)"), max_length=80, blank=True, default="Дивитись"
     )
     cta_label_ru = models.CharField(
         _("Текст кнопки (RU)"), max_length=80, blank=True, default="Смотреть"
+    )
+    cta_label_en = models.CharField(
+        _("Текст кнопки (EN)"), max_length=80, blank=True, default="View"
     )
     cta_url = models.CharField(
         _("Посилання кнопки"), max_length=255, blank=True, default="/katalog/"
@@ -110,12 +112,7 @@ class HeroSlide(models.Model):
         return self.title_uk
 
     def _loc(self, base: str) -> str:
-        lang = (get_language() or "uk")[:2]
-        uk = getattr(self, f"{base}_uk", "") or ""
-        ru = getattr(self, f"{base}_ru", "") or ""
-        if lang == "ru" and ru:
-            return plain_text(ru)
-        return plain_text(uk or ru)
+        return plain_text(pick_localized(self, base))
 
     @property
     def title(self) -> str:

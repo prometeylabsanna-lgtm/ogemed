@@ -21,10 +21,13 @@ class HeroSlideForm(forms.ModelForm):
             "image",
             "title_uk",
             "title_ru",
+            "title_en",
             "subtitle_uk",
             "subtitle_ru",
+            "subtitle_en",
             "cta_label_uk",
             "cta_label_ru",
+            "cta_label_en",
             "cta_url",
             "sort_order",
             "is_active",
@@ -54,10 +57,13 @@ class HeroSlideForm(forms.ModelForm):
         for name in (
             "title_uk",
             "title_ru",
+            "title_en",
             "subtitle_uk",
             "subtitle_ru",
+            "subtitle_en",
             "cta_label_uk",
             "cta_label_ru",
+            "cta_label_en",
             "cta_url",
         ):
             self.fields[name].required = False

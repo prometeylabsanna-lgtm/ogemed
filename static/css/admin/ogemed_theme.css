@@ -164,16 +164,27 @@ body {
   color: rgb(var(--color-base-500));
 }
 
-.product-admin-editor.cms-lang-mode-uk fieldset.cms-lang-ru {
+.product-admin-editor.cms-lang-mode-uk fieldset.cms-lang-ru,
+.product-admin-editor.cms-lang-mode-uk fieldset.cms-lang-en {
   display: none;
 }
 
-.product-admin-editor.cms-lang-mode-ru fieldset.cms-lang-uk {
+.product-admin-editor.cms-lang-mode-ru fieldset.cms-lang-uk,
+.product-admin-editor.cms-lang-mode-ru fieldset.cms-lang-en {
+  display: none;
+}
+
+.product-admin-editor.cms-lang-mode-en fieldset.cms-lang-uk,
+.product-admin-editor.cms-lang-mode-en fieldset.cms-lang-ru {
   display: none;
 }
 
 .product-admin-editor.cms-lang-mode-uk .cms-lang-ru,
-.product-admin-editor.cms-lang-mode-ru .cms-lang-uk {
+.product-admin-editor.cms-lang-mode-uk .cms-lang-en,
+.product-admin-editor.cms-lang-mode-ru .cms-lang-uk,
+.product-admin-editor.cms-lang-mode-ru .cms-lang-en,
+.product-admin-editor.cms-lang-mode-en .cms-lang-uk,
+.product-admin-editor.cms-lang-mode-en .cms-lang-ru {
   display: none;
 }
 

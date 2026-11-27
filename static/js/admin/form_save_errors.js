@@ -71,18 +71,20 @@
   function isEffectivelyHidden(el) {
     if (!el || el.disabled || el.type === "hidden") return true;
     if (el.getAttribute("aria-hidden") === "true") return true;
-    if (el.closest("[hidden], .cms-lang-ru, .cms-lang-uk")) {
-      var modeRoot = el.closest(".cms-lang-mode-uk, .cms-lang-mode-ru, .product-admin-editor, .site-content-editor");
+    if (el.closest("[hidden], .cms-lang-ru, .cms-lang-uk, .cms-lang-en")) {
+      var modeRoot = el.closest(".cms-lang-mode-uk, .cms-lang-mode-ru, .cms-lang-mode-en, .product-admin-editor, .site-content-editor");
       if (modeRoot) {
         var isRu = el.closest(".cms-lang-ru");
         var isUk = el.closest(".cms-lang-uk");
-        if (modeRoot.classList.contains("cms-lang-mode-uk") && isRu) return true;
-        if (modeRoot.classList.contains("cms-lang-mode-ru") && isUk) return true;
+        var isEn = el.closest(".cms-lang-en");
+        if (modeRoot.classList.contains("cms-lang-mode-uk") && (isRu || isEn)) return true;
+        if (modeRoot.classList.contains("cms-lang-mode-ru") && (isUk || isEn)) return true;
+        if (modeRoot.classList.contains("cms-lang-mode-en") && (isUk || isRu)) return true;
       }
     }
     var style = window.getComputedStyle(el);
     if (style.display === "none" || style.visibility === "hidden") return true;
-    var parent = el.closest(".cms-lang-ru, .cms-lang-uk");
+    var parent = el.closest(".cms-lang-ru, .cms-lang-uk, .cms-lang-en");
     if (parent) {
       var ps = window.getComputedStyle(parent);
       if (ps.display === "none" || ps.visibility === "hidden") return true;

@@ -5,6 +5,7 @@ from django.db import models
 from django.utils.translation import get_language, gettext_lazy as _
 
 from apps.core.html_text import plain_text
+from apps.core.mixins import pick_localized
 
 
 class InfoPageSection(models.Model):
@@ -34,6 +35,7 @@ class InfoPageSection(models.Model):
     )
     heading_uk = models.CharField(_("Заголовок (UK)"), max_length=255)
     heading_ru = models.CharField(_("Заголовок (RU)"), max_length=255, blank=True)
+    heading_en = models.CharField(_("Заголовок (EN)"), max_length=255, blank=True)
     subheading_uk = models.CharField(
         _("Підзаголовок (UK)"),
         max_length=255,
@@ -41,8 +43,10 @@ class InfoPageSection(models.Model):
         help_text=_("Для макета «Картка» — рядок під заголовком."),
     )
     subheading_ru = models.CharField(_("Підзаголовок (RU)"), max_length=255, blank=True)
+    subheading_en = models.CharField(_("Підзаголовок (EN)"), max_length=255, blank=True)
     body_uk = models.TextField(_("Текст (UK)"), blank=True)
     body_ru = models.TextField(_("Текст (RU)"), blank=True)
+    body_en = models.TextField(_("Текст (EN)"), blank=True)
     sort_order = models.PositiveIntegerField(_("Порядок"), default=0, db_index=True)
     is_active = models.BooleanField(_("Активна"), default=True)
 
@@ -55,13 +59,7 @@ class InfoPageSection(models.Model):
         return f"{self.page_key}: {self.heading_uk}"
 
     def _loc(self, base: str) -> str:
-        lang = (get_language() or "uk")[:2]
-        uk = getattr(self, f"{base}_uk", "") or ""
-        ru = getattr(self, f"{base}_ru", "") or ""
-        if lang == "ru" and ru:
-            value = ru
-        else:
-            value = uk or ru
+        value = pick_localized(self, base)
         if base == "body":
             return value
         return plain_text(value)
@@ -90,8 +88,10 @@ class InfoPageMeta(models.Model):
     )
     cta_title_uk = models.CharField(_("Заголовок форми (UK)"), max_length=255, blank=True)
     cta_title_ru = models.CharField(_("Заголовок форми (RU)"), max_length=255, blank=True)
+    cta_title_en = models.CharField(_("Заголовок форми (EN)"), max_length=255, blank=True)
     cta_text_uk = models.TextField(_("Текст форми (UK)"), blank=True)
     cta_text_ru = models.TextField(_("Текст форми (RU)"), blank=True)
+    cta_text_en = models.TextField(_("Текст форми (EN)"), blank=True)
     note_title_uk = models.CharField(
         _("Замітка — заголовок (UK)"),
         max_length=255,
@@ -99,6 +99,11 @@ class InfoPageMeta(models.Model):
     )
     note_title_ru = models.CharField(
         _("Замітка — заголовок (RU)"),
+        max_length=255,
+        blank=True,
+    )
+    note_title_en = models.CharField(
+        _("Замітка — заголовок (EN)"),
         max_length=255,
         blank=True,
     )
@@ -112,8 +117,14 @@ class InfoPageMeta(models.Model):
         blank=True,
         help_text=_("По одному кроку на рядок."),
     )
+    note_steps_en = models.TextField(
+        _("Кроки замітки (EN)"),
+        blank=True,
+        help_text=_("По одному кроку на рядок."),
+    )
     note_text_uk = models.TextField(_("Текст замітки (UK)"), blank=True)
     note_text_ru = models.TextField(_("Текст замітки (RU)"), blank=True)
+    note_text_en = models.TextField(_("Текст замітки (EN)"), blank=True)
 
     class Meta:
         verbose_name = _("Мета інфо-сторінки")
@@ -123,12 +134,7 @@ class InfoPageMeta(models.Model):
         return self.page_key
 
     def _loc(self, base: str) -> str:
-        lang = (get_language() or "uk")[:2]
-        uk = getattr(self, f"{base}_uk", "") or ""
-        ru = getattr(self, f"{base}_ru", "") or ""
-        if lang == "ru" and ru:
-            return plain_text(ru)
-        return plain_text(uk or ru)
+        return plain_text(pick_localized(self, base))
 
     @property
     def cta_title(self) -> str:

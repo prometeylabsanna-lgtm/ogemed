@@ -3,6 +3,7 @@ from django.utils.translation import gettext_lazy as _
 
 from apps.core.fields import OptimizedImageField
 from apps.core.html_text import plain_text
+from apps.core.mixins import pick_localized
 from apps.core.image_processing import MAX_SIDE_HERO, MAX_SIDE_LOGO
 
 
@@ -26,8 +27,10 @@ class SiteSettings(models.Model):
     manager_email = models.EmailField(_("Email менеджера"), blank=True)
     address_uk = models.CharField(_("Адреса (UK)"), max_length=255, blank=True)
     address_ru = models.CharField(_("Адреса (RU)"), max_length=255, blank=True)
+    address_en = models.CharField(_("Адреса (EN)"), max_length=255, blank=True)
     work_hours_uk = models.CharField(_("Години роботи (UK)"), max_length=255, blank=True)
     work_hours_ru = models.CharField(_("Години роботи (RU)"), max_length=255, blank=True)
+    work_hours_en = models.CharField(_("Години роботи (EN)"), max_length=255, blank=True)
     map_embed_url = models.TextField(
         _("Карта Google"),
         blank=True,
@@ -74,6 +77,12 @@ class SiteSettings(models.Model):
         blank=True,
         default="Косметика с заботой о вас",
     )
+    brand_tagline_en = models.CharField(
+        _("Слоган (EN)"),
+        max_length=255,
+        blank=True,
+        default="Косметика с заботой о вас",
+    )
     fop_recipient_name = models.CharField(
         _("ФОП: одержувач"),
         max_length=255,
@@ -113,30 +122,15 @@ class SiteSettings(models.Model):
 
     @property
     def brand_tagline(self) -> str:
-        from django.utils.translation import get_language
-
-        lang = (get_language() or "uk")[:2]
-        if lang == "ru" and self.brand_tagline_ru:
-            return self.brand_tagline_ru
-        return self.brand_tagline_uk or self.brand_tagline_ru
+        return pick_localized(self, "brand_tagline")
 
     @property
     def address(self) -> str:
-        from django.utils.translation import get_language
-
-        lang = (get_language() or "uk")[:2]
-        if lang == "ru" and self.address_ru:
-            return self.address_ru
-        return self.address_uk or self.address_ru
+        return pick_localized(self, "address")
 
     @property
     def work_hours(self) -> str:
-        from django.utils.translation import get_language
-
-        lang = (get_language() or "uk")[:2]
-        if lang == "ru" and self.work_hours_ru:
-            return self.work_hours_ru
-        return self.work_hours_uk or self.work_hours_ru
+        return pick_localized(self, "work_hours")
 
 
 class SiteBlock(models.Model):
@@ -198,13 +192,10 @@ class SiteBlock(models.Model):
         lang = (get_language() or "uk")[:2]
         uk = getattr(self, "text_html_uk", None)
         ru = getattr(self, "text_html_ru", None)
-        if uk is None and ru is None:
+        en = getattr(self, "text_html_en", None)
+        if uk is None and ru is None and en is None:
             return plain_text(self.text_html or "")
-        uk_val = uk if uk is not None else (self.text_html or "")
-        ru_val = ru if ru is not None else ""
-        if lang == "ru" and ru_val:
-            return plain_text(ru_val)
-        return plain_text(uk_val or ru_val)
+        return plain_text(pick_localized(self, "text_html") or (self.text_html or ""))
 
 
 class HomeHeroSettings(SiteSettings):

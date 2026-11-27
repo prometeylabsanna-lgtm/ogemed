@@ -18,15 +18,15 @@ from apps.core.html_text import TINYMCE_VALID_ELEMENTS
 
 from .models import Attribute, AttributeValue, Brand, Category
 
-RICHTEXT_FIELDS = frozenset({"description_uk", "description_ru"})
+RICHTEXT_FIELDS = frozenset({"description_uk", "description_ru", "description_en"})
 
 LABEL_LANG_SWITCH_HTML = (
     '<div class="product-admin-editor__langbar product-admin-editor__langbar--inline" '
     'data-cms-lang-switch role="group" aria-label="Мова контенту">'
     '<button type="button" class="cms-lang-switch__btn is-active" data-cms-lang="uk">UA</button>'
-    '<button type="button" class="cms-lang-switch__btn" data-cms-lang="ru">RU</button>'
+    '<button type="button" class="cms-lang-switch__btn" data-cms-lang="ru">RU</button><button type="button" class="cms-lang-switch__btn" data-cms-lang="en">EN</button>'
     '<p class="product-admin-editor__langhint">'
-    "Перемикач показує підпис іконки українською або російською."
+    "Перемикач показує підпис іконки українською, російською або англійською."
     "</p></div>"
 )
 
@@ -62,7 +62,7 @@ def _attr_is_color(attribute: Attribute | None) -> bool:
 class AttributeValueInlineForm(forms.ModelForm):
     class Meta:
         model = AttributeValue
-        fields = ("name_uk", "name_ru", "color_hex", "sort_order")
+        fields = ("name_uk", "name_ru", "name_en", "color_hex", "sort_order")
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -83,7 +83,7 @@ class AttributeValueInline(TabularInline):
     model = AttributeValue
     form = AttributeValueInlineForm
     extra = 1
-    fields = ("name_uk", "name_ru", "color_hex", "sort_order")
+    fields = ("name_uk", "name_ru", "name_en", "color_hex", "sort_order")
     verbose_name = "Значення"
     verbose_name_plural = "Значення атрибута (що обирають у товарі / фільтрі)"
 
@@ -115,7 +115,7 @@ ATTR_LANG_SWITCH_HTML = (
     '<div class="product-admin-editor__langbar product-admin-editor__langbar--inline" '
     'data-cms-lang-switch role="group" aria-label="Мова контенту">'
     '<button type="button" class="cms-lang-switch__btn is-active" data-cms-lang="uk">UA</button>'
-    '<button type="button" class="cms-lang-switch__btn" data-cms-lang="ru">RU</button>'
+    '<button type="button" class="cms-lang-switch__btn" data-cms-lang="ru">RU</button><button type="button" class="cms-lang-switch__btn" data-cms-lang="en">EN</button>'
     '<p class="product-admin-editor__langhint">'
     "Перемикач показує назву українською або російською."
     "</p></div>"
@@ -157,7 +157,7 @@ class AttributeAdmin(
             {
                 "classes": ("product-i18n-fields",),
                 "description": ATTR_LANG_SWITCH_HTML,
-                "fields": ("name_uk", "name_ru"),
+                "fields": ("name_uk", "name_ru", "name_en"),
             },
         ),
     )
@@ -174,7 +174,7 @@ class AttributeAdmin(
 
     def get_form(self, request, obj=None, **kwargs):
         form = super().get_form(request, obj, **kwargs)
-        for name in ("name_uk", "name_ru"):
+        for name in ("name_uk", "name_ru", "name_en"):
             if name in form.base_fields:
                 form.base_fields[name].label = "Назва"
         return form
@@ -210,6 +210,7 @@ class AttributeValueAdmin(
         ),
         ("Українська", {"fields": ("name_uk",)}),
         ("Русский", {"fields": ("name_ru",)}),
+        ("English", {"fields": ("name_en",)}),
     )
 
     class Media:
@@ -247,7 +248,7 @@ class CategoryAdmin(
     list_display_links = ("category_name",)
     list_filter = (("is_active", UkBooleanDropdownFilter),)
     list_editable = ("sort_order",)
-    search_fields = ("name_uk", "name_ru", "slug")
+    search_fields = ("name_uk", "name_ru", "name_en", "slug")
     fieldsets = (
         (
             None,
@@ -273,9 +274,13 @@ class CategoryAdmin(
                     "seo_title_uk",
                     "seo_description_uk",
                     "name_ru",
+                    "name_en",
                     "description_ru",
+                    "description_en",
                     "seo_title_ru",
+                    "seo_title_en",
                     "seo_description_ru",
+                    "seo_description_en",
                 ),
             },
         ),
@@ -330,7 +335,7 @@ class BrandAdmin(
         ("is_active", UkBooleanDropdownFilter),
         ("is_featured", UkBooleanDropdownFilter),
     )
-    search_fields = ("name_uk", "name_ru", "slug")
+    search_fields = ("name_uk", "name_ru", "name_en", "slug")
     fieldsets = (
         (
             None,
@@ -358,10 +363,15 @@ class BrandAdmin(
                     "seo_title_uk",
                     "seo_description_uk",
                     "name_ru",
+                    "name_en",
                     "tagline_ru",
+                    "tagline_en",
                     "description_ru",
+                    "description_en",
                     "seo_title_ru",
+                    "seo_title_en",
                     "seo_description_ru",
+                    "seo_description_en",
                 ),
             },
         ),

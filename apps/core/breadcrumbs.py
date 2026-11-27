@@ -48,10 +48,10 @@ def build_breadcrumbs(
 
 
 def translate_path_for_language(path: str, language: str) -> str:
-    """Еквівалентний шлях для перемикача мови (uk без префікса, ru — /ru/)."""
+    """Еквівалентний шлях для перемикача мови (uk без префікса, ru/en — /ru/ /en/)."""
     parsed = urlparse(path)
     clean = parsed.path or "/"
-    for code in ("uk", "ru"):
+    for code in ("uk", "ru", "en"):
         prefix = f"/{code}/"
         if clean.startswith(prefix):
             clean = "/" + clean[len(prefix) :]
@@ -75,4 +75,5 @@ def language_switch_urls(request) -> dict[str, str]:
     return {
         "uk": translate_path_for_language(path, "uk"),
         "ru": translate_path_for_language(path, "ru"),
+        "en": translate_path_for_language(path, "en"),
     }

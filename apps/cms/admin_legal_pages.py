@@ -41,8 +41,11 @@ ABOUT_FIELDSETS: tuple[tuple[str, tuple[str, ...]], ...] = (
             "hero_title_uk",
             "hero_text_uk",
             "hero_kicker_ru",
+            "hero_kicker_en",
             "hero_title_ru",
+            "hero_title_en",
             "hero_text_ru",
+            "hero_text_en",
         ),
     ),
     (
@@ -57,12 +60,19 @@ ABOUT_FIELDSETS: tuple[tuple[str, tuple[str, ...]], ...] = (
             "history_card_3_title_uk",
             "history_card_3_body_uk",
             "history_kicker_ru",
+            "history_kicker_en",
             "history_card_1_title_ru",
+            "history_card_1_title_en",
             "history_card_1_body_ru",
+            "history_card_1_body_en",
             "history_card_2_title_ru",
+            "history_card_2_title_en",
             "history_card_2_body_ru",
+            "history_card_2_body_en",
             "history_card_3_title_ru",
+            "history_card_3_title_en",
             "history_card_3_body_ru",
+            "history_card_3_body_en",
         ),
     ),
     (
@@ -81,16 +91,27 @@ ABOUT_FIELDSETS: tuple[tuple[str, tuple[str, ...]], ...] = (
             "philosophy_thesis_4_title_uk",
             "philosophy_thesis_4_text_uk",
             "philosophy_kicker_ru",
+            "philosophy_kicker_en",
             "philosophy_title_ru",
+            "philosophy_title_en",
             "philosophy_body_ru",
+            "philosophy_body_en",
             "philosophy_thesis_1_title_ru",
+            "philosophy_thesis_1_title_en",
             "philosophy_thesis_1_text_ru",
+            "philosophy_thesis_1_text_en",
             "philosophy_thesis_2_title_ru",
+            "philosophy_thesis_2_title_en",
             "philosophy_thesis_2_text_ru",
+            "philosophy_thesis_2_text_en",
             "philosophy_thesis_3_title_ru",
+            "philosophy_thesis_3_title_en",
             "philosophy_thesis_3_text_ru",
+            "philosophy_thesis_3_text_en",
             "philosophy_thesis_4_title_ru",
+            "philosophy_thesis_4_title_en",
             "philosophy_thesis_4_text_ru",
+            "philosophy_thesis_4_text_en",
         ),
     ),
     (
@@ -102,9 +123,13 @@ ABOUT_FIELDSETS: tuple[tuple[str, tuple[str, ...]], ...] = (
             "cta_catalog_label_uk",
             "cta_contacts_label_uk",
             "cta_title_ru",
+            "cta_title_en",
             "cta_text_ru",
+            "cta_text_en",
             "cta_catalog_label_ru",
+            "cta_catalog_label_en",
             "cta_contacts_label_ru",
+            "cta_contacts_label_en",
         ),
     ),
 )
@@ -115,13 +140,18 @@ META_FIELDS = (
     "cta_title_uk",
     "cta_text_uk",
     "cta_title_ru",
+    "cta_title_en",
     "cta_text_ru",
+    "cta_text_en",
     "note_title_uk",
     "note_steps_uk",
     "note_text_uk",
     "note_title_ru",
+    "note_title_en",
     "note_steps_ru",
+    "note_steps_en",
     "note_text_ru",
+    "note_text_en",
 )
 
 FOP_FIELDS = (
@@ -135,6 +165,8 @@ FOP_FIELDS = (
 def _lang_wrap_class(name: str) -> str:
     if name.endswith("_ru") or name.endswith("_ru_id"):
         return "cms-lang-ru"
+    if name.endswith("_en") or name.endswith("_en_id"):
+        return "cms-lang-en"
     if name.endswith("_uk") or name.endswith("_uk_id"):
         return "cms-lang-uk"
     return ""
@@ -237,8 +269,11 @@ class LegalSectionForm(forms.ModelForm):
             "subheading_uk",
             "body_uk",
             "heading_ru",
+            "heading_en",
             "subheading_ru",
+            "subheading_en",
             "body_ru",
+            "body_en",
             "sort_order",
             "is_active",
         )
@@ -424,8 +459,11 @@ def legal_page_edit_view(request, page_key: str, *, model_admin=None):
                         "note_steps_uk",
                         "note_text_uk",
                         "note_title_ru",
+                        "note_title_en",
                         "note_steps_ru",
+                        "note_steps_en",
                         "note_text_ru",
+                        "note_text_en",
                     ),
                 ),
             )

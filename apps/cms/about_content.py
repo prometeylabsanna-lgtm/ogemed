@@ -3,6 +3,7 @@ from django.utils.translation import get_language, gettext_lazy as _
 
 from apps.core.fields import OptimizedImageField
 from apps.core.html_text import plain_text
+from apps.core.mixins import pick_localized
 from apps.core.image_processing import MAX_SIDE_HERO, MAX_SIDE_PRODUCT
 
 
@@ -23,6 +24,12 @@ class AboutContent(models.Model):
         blank=True,
         default="OGEMED for you",
     )
+    hero_kicker_en = models.CharField(
+        _("Надпис над заголовком [EN]"),
+        max_length=80,
+        blank=True,
+        default="OGEMED for you",
+    )
     hero_title_uk = models.CharField(
         _("Заголовок банера [UA]"),
         max_length=160,
@@ -31,6 +38,12 @@ class AboutContent(models.Model):
     )
     hero_title_ru = models.CharField(
         _("Заголовок банера [RU]"),
+        max_length=160,
+        blank=True,
+        default="Красота с заботой о вас",
+    )
+    hero_title_en = models.CharField(
+        _("Заголовок банера [EN]"),
         max_length=160,
         blank=True,
         default="Красота с заботой о вас",
@@ -45,6 +58,14 @@ class AboutContent(models.Model):
     )
     hero_text_ru = models.TextField(
         _("Текст банера [RU]"),
+        blank=True,
+        default=(
+            "Мы помогаем выбрать уход, которому можно доверять — "
+            "спокойно, честно и с вниманием к вашей коже."
+        ),
+    )
+    hero_text_en = models.TextField(
+        _("Текст банера [EN]"),
         blank=True,
         default=(
             "Мы помогаем выбрать уход, которому можно доверять — "
@@ -73,6 +94,12 @@ class AboutContent(models.Model):
         blank=True,
         default="История",
     )
+    history_kicker_en = models.CharField(
+        _("Надпис секції «Історія» [EN]"),
+        max_length=80,
+        blank=True,
+        default="История",
+    )
     history_title_uk = models.CharField(
         _("Історія заголовок (UK)"),
         max_length=160,
@@ -85,12 +112,23 @@ class AboutContent(models.Model):
         blank=True,
         default="Как появился OGEMED for you",
     )
+    history_title_en = models.CharField(
+        _("Історія заголовок (EN)"),
+        max_length=160,
+        blank=True,
+        default="Как появился OGEMED for you",
+    )
     history_body_uk = models.TextField(
         _("Історія текст (UK, запасний)"),
         blank=True,
         default="",
     )
     history_body_ru = models.TextField(
+        _("Історія текст (RU, запасний)"),
+        blank=True,
+        default="",
+    )
+    history_body_en = models.TextField(
         _("Історія текст (RU, запасний)"),
         blank=True,
         default="",
@@ -109,6 +147,12 @@ class AboutContent(models.Model):
     )
     history_card_1_title_ru = models.CharField(
         _("Картка 1 — заголовок (RU)"),
+        max_length=160,
+        blank=True,
+        default="Как появился OGEMED for you",
+    )
+    history_card_1_title_en = models.CharField(
+        _("Картка 1 — заголовок (EN)"),
         max_length=160,
         blank=True,
         default="Как появился OGEMED for you",
@@ -137,6 +181,18 @@ class AboutContent(models.Model):
             "к деталям: от состава до условий хранения."
         ),
     )
+    history_card_1_body_en = models.TextField(
+        _("Картка 1 — текст (EN)"),
+        blank=True,
+        default=(
+            "OGEMED for you родился из простого желания — сделать выбор "
+            "косметики понятным и спокойным. Вместо хаоса обещаний мы "
+            "хотели собрать пространство, где можно спокойно выбрать уход.\n\n"
+            "Сначала это были рекомендации друзьям и близким. Затем — "
+            "каталог брендов, которым мы доверяем сами, и сервис с вниманием "
+            "к деталям: от состава до условий хранения."
+        ),
+    )
     history_card_2_title_uk = models.CharField(
         _("Картка 2 — заголовок (UK)"),
         max_length=160,
@@ -145,6 +201,12 @@ class AboutContent(models.Model):
     )
     history_card_2_title_ru = models.CharField(
         _("Картка 2 — заголовок (RU)"),
+        max_length=160,
+        blank=True,
+        default="Что мы отбираем для каталога",
+    )
+    history_card_2_title_en = models.CharField(
+        _("Картка 2 — заголовок (EN)"),
         max_length=160,
         blank=True,
         default="Что мы отбираем для каталога",
@@ -173,6 +235,18 @@ class AboutContent(models.Model):
             "объяснить клиенту, зачем именно этот продукт."
         ),
     )
+    history_card_2_body_en = models.TextField(
+        _("Картка 2 — текст (EN)"),
+        blank=True,
+        default=(
+            "Мы смотрим не только на «красивую банку». Важны состав, "
+            "репутация производителя, логистика и то, как средство "
+            "работает в ежедневной рутине — без лишнего шума и давления.\n\n"
+            "Каждый бренд в каталоге проходит внутренний отбор: "
+            "понятны ли описания, честны ли ожидания, удобно ли "
+            "объяснить клиенту, зачем именно этот продукт."
+        ),
+    )
     history_card_3_title_uk = models.CharField(
         _("Картка 3 — заголовок (UK)"),
         max_length=160,
@@ -181,6 +255,12 @@ class AboutContent(models.Model):
     )
     history_card_3_title_ru = models.CharField(
         _("Картка 3 — заголовок (RU)"),
+        max_length=160,
+        blank=True,
+        default="Как сопровождаем заказ",
+    )
+    history_card_3_title_en = models.CharField(
+        _("Картка 3 — заголовок (EN)"),
         max_length=160,
         blank=True,
         default="Как сопровождаем заказ",
@@ -209,6 +289,18 @@ class AboutContent(models.Model):
             "спокойным, понятным и без лишних сюрпризов."
         ),
     )
+    history_card_3_body_en = models.TextField(
+        _("Картка 3 — текст (EN)"),
+        blank=True,
+        default=(
+            "Мы рядом на каждом шаге: поможем с подбором, "
+            "подскажем по доставке Новой Почтой или курьером "
+            "и ответим после получения, если что-то нужно уточнить.\n\n"
+            "OGEMED for you — это не только витрина. Это забота о том, "
+            "чтобы путь от выбора до вашей полки в Украине был "
+            "спокойным, понятным и без лишних сюрпризов."
+        ),
+    )
 
     # —— Філософія ——
     philosophy_visible = models.BooleanField(_("Філософія видима"), default=True)
@@ -220,6 +312,12 @@ class AboutContent(models.Model):
     )
     philosophy_kicker_ru = models.CharField(
         _("Надпис секції «Філософія» [RU]"),
+        max_length=80,
+        blank=True,
+        default="Философия ухода",
+    )
+    philosophy_kicker_en = models.CharField(
+        _("Надпис секції «Філософія» [EN]"),
         max_length=80,
         blank=True,
         default="Философия ухода",
@@ -236,6 +334,12 @@ class AboutContent(models.Model):
         blank=True,
         default="Меньше шума — больше внимания к коже",
     )
+    philosophy_title_en = models.CharField(
+        _("Філософія заголовок (EN)"),
+        max_length=160,
+        blank=True,
+        default="Меньше шума — больше внимания к коже",
+    )
     philosophy_body_uk = models.TextField(
         _("Філософія вступ (UK)"),
         blank=True,
@@ -243,6 +347,11 @@ class AboutContent(models.Model):
     )
     philosophy_body_ru = models.TextField(
         _("Філософія вступ (RU)"),
+        blank=True,
+        default="Три принципа, из которых мы собираем каталог и сервис.",
+    )
+    philosophy_body_en = models.TextField(
+        _("Філософія вступ (EN)"),
         blank=True,
         default="Три принципа, из которых мы собираем каталог и сервис.",
     )
@@ -264,6 +373,12 @@ class AboutContent(models.Model):
         blank=True,
         default="Забота",
     )
+    philosophy_thesis_1_title_en = models.CharField(
+        _("Теза 1 — заголовок (EN)"),
+        max_length=120,
+        blank=True,
+        default="Забота",
+    )
     philosophy_thesis_1_text_uk = models.TextField(
         _("Теза 1 — текст (UK)"),
         blank=True,
@@ -271,6 +386,11 @@ class AboutContent(models.Model):
     )
     philosophy_thesis_1_text_ru = models.TextField(
         _("Теза 1 — текст (RU)"),
+        blank=True,
+        default="Мягкий подход к коже без лишнего давления.",
+    )
+    philosophy_thesis_1_text_en = models.TextField(
+        _("Теза 1 — текст (EN)"),
         blank=True,
         default="Мягкий подход к коже без лишнего давления.",
     )
@@ -286,6 +406,12 @@ class AboutContent(models.Model):
         blank=True,
         default="Доверие",
     )
+    philosophy_thesis_2_title_en = models.CharField(
+        _("Теза 2 — заголовок (EN)"),
+        max_length=120,
+        blank=True,
+        default="Доверие",
+    )
     philosophy_thesis_2_text_uk = models.TextField(
         _("Теза 2 — текст (UK)"),
         blank=True,
@@ -293,6 +419,11 @@ class AboutContent(models.Model):
     )
     philosophy_thesis_2_text_ru = models.TextField(
         _("Теза 2 — текст (RU)"),
+        blank=True,
+        default="Честные составы и бренды, которым мы доверяем сами.",
+    )
+    philosophy_thesis_2_text_en = models.TextField(
+        _("Теза 2 — текст (EN)"),
         blank=True,
         default="Честные составы и бренды, которым мы доверяем сами.",
     )
@@ -308,6 +439,12 @@ class AboutContent(models.Model):
         blank=True,
         default="Баланс",
     )
+    philosophy_thesis_3_title_en = models.CharField(
+        _("Теза 3 — заголовок (EN)"),
+        max_length=120,
+        blank=True,
+        default="Баланс",
+    )
     philosophy_thesis_3_text_uk = models.TextField(
         _("Теза 3 — текст (UK)"),
         blank=True,
@@ -315,6 +452,11 @@ class AboutContent(models.Model):
     )
     philosophy_thesis_3_text_ru = models.TextField(
         _("Теза 3 — текст (RU)"),
+        blank=True,
+        default="Мера между эффективностью и мягкостью — без крайностей.",
+    )
+    philosophy_thesis_3_text_en = models.TextField(
+        _("Теза 3 — текст (EN)"),
         blank=True,
         default="Мера между эффективностью и мягкостью — без крайностей.",
     )
@@ -330,6 +472,12 @@ class AboutContent(models.Model):
         blank=True,
         default="Уверенный выбор",
     )
+    philosophy_thesis_4_title_en = models.CharField(
+        _("Теза 4 — заголовок (EN)"),
+        max_length=120,
+        blank=True,
+        default="Уверенный выбор",
+    )
     philosophy_thesis_4_text_uk = models.TextField(
         _("Теза 4 — текст (UK)"),
         blank=True,
@@ -337,6 +485,11 @@ class AboutContent(models.Model):
     )
     philosophy_thesis_4_text_ru = models.TextField(
         _("Теза 4 — текст (RU)"),
+        blank=True,
+        default="Спокойствие в решении вместо усталости от бесконечного шума.",
+    )
+    philosophy_thesis_4_text_en = models.TextField(
+        _("Теза 4 — текст (EN)"),
         blank=True,
         default="Спокойствие в решении вместо усталости от бесконечного шума.",
     )
@@ -351,6 +504,12 @@ class AboutContent(models.Model):
     )
     cta_title_ru = models.CharField(
         _("Заголовок нижнього блоку [RU]"),
+        max_length=160,
+        blank=True,
+        default="Готовы найти свой уход?",
+    )
+    cta_title_en = models.CharField(
+        _("Заголовок нижнього блоку [EN]"),
         max_length=160,
         blank=True,
         default="Готовы найти свой уход?",
@@ -371,6 +530,14 @@ class AboutContent(models.Model):
             "типу кожи или доставке."
         ),
     )
+    cta_text_en = models.TextField(
+        _("Текст нижнього блоку [EN]"),
+        blank=True,
+        default=(
+            "Посмотрите каталог или напишите нам — подскажем по бренду, "
+            "типу кожи или доставке."
+        ),
+    )
     cta_catalog_label_uk = models.CharField(
         _("Кнопка «До каталогу» [UA]"),
         max_length=80,
@@ -383,6 +550,12 @@ class AboutContent(models.Model):
         blank=True,
         default="В каталог",
     )
+    cta_catalog_label_en = models.CharField(
+        _("Кнопка «До каталогу» [EN]"),
+        max_length=80,
+        blank=True,
+        default="В каталог",
+    )
     cta_contacts_label_uk = models.CharField(
         _("Кнопка «Контакти» [UA]"),
         max_length=80,
@@ -391,6 +564,12 @@ class AboutContent(models.Model):
     )
     cta_contacts_label_ru = models.CharField(
         _("Кнопка «Контакти» [RU]"),
+        max_length=80,
+        blank=True,
+        default="Контакты",
+    )
+    cta_contacts_label_en = models.CharField(
+        _("Кнопка «Контакти» [EN]"),
         max_length=80,
         blank=True,
         default="Контакты",
@@ -418,12 +597,7 @@ class AboutContent(models.Model):
         return obj
 
     def _loc(self, base: str) -> str:
-        lang = (get_language() or "uk")[:2]
-        uk = getattr(self, f"{base}_uk", "") or ""
-        ru = getattr(self, f"{base}_ru", "") or ""
-        if lang == "ru" and ru:
-            return plain_text(ru)
-        return plain_text(uk or ru)
+        return plain_text(pick_localized(self, base))
 
     @property
     def hero_kicker(self) -> str:

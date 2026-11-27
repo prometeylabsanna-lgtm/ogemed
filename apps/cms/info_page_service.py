@@ -55,9 +55,9 @@ def merge_sections_html_for_page(
         heading = getattr(row, f"heading_{lang}", "") or row.heading_uk
         subheading = getattr(row, f"subheading_{lang}", "") or ""
         body = getattr(row, f"body_{lang}", "") or ""
-        if lang == "ru" and not (body or "").strip():
+        if lang != "uk" and not (body or "").strip():
             body = row.body_uk
-        if lang == "ru" and not (subheading or "").strip():
+        if lang != "uk" and not (subheading or "").strip():
             subheading = row.subheading_uk
         html = section_row_to_html(
             layout=row.layout,

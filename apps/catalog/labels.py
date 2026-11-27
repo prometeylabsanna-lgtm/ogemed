@@ -40,11 +40,9 @@ class ProductLabel:
         except Exception:
             obj = None
         if obj is not None:
-            lang = (get_language() or "uk")[:2]
-            if lang == "ru" and obj.title_ru:
-                return obj.title_ru
-            if obj.title_uk:
-                return obj.title_uk
+            title = pick_localized(obj, "title")
+            if title:
+                return title
         return str(self.title)
 
 

@@ -59,7 +59,7 @@
                 {% endif %}
                 <div class="site-content-fieldset__fields">
                     {% for field in fieldset_fields %}
-                        <div class="cms-field-wrap{% if '[RU]' in field.label %} cms-lang-ru{% elif '[UA]' in field.label %} cms-lang-uk{% endif %}"{% if field.field.widget.input_type == 'file' and form.blocks %} data-has-preview{% endif %}>
+                        <div class="cms-field-wrap{% if '[RU]' in field.label %} cms-lang-ru{% elif '[EN]' in field.label %} cms-lang-en{% elif '[UA]' in field.label %} cms-lang-uk{% endif %}"{% if field.field.widget.input_type == 'file' and form.blocks %} data-has-preview{% endif %}>
                             {% include "unfold/helpers/field.html" with field=field %}
                         </div>
                     {% endfor %}

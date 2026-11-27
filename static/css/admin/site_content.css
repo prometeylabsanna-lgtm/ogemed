@@ -263,22 +263,40 @@
   color: #fff;
 }
 
-.site-content-editor.cms-lang-mode-uk .cms-lang-ru {
+.site-content-editor.cms-lang-mode-uk .cms-lang-ru,
+.site-content-editor.cms-lang-mode-uk .cms-lang-en {
   display: none;
 }
 
-.site-content-editor.cms-lang-mode-ru .cms-lang-uk {
+.site-content-editor.cms-lang-mode-ru .cms-lang-uk,
+.site-content-editor.cms-lang-mode-ru .cms-lang-en {
+  display: none;
+}
+
+.site-content-editor.cms-lang-mode-en .cms-lang-uk,
+.site-content-editor.cms-lang-mode-en .cms-lang-ru {
   display: none;
 }
 
 /* Product change form (fieldset classes) */
 .product-admin-editor.cms-lang-mode-uk fieldset.cms-lang-ru,
-.site-content-editor.cms-lang-mode-uk fieldset.cms-lang-ru {
+.product-admin-editor.cms-lang-mode-uk fieldset.cms-lang-en,
+.site-content-editor.cms-lang-mode-uk fieldset.cms-lang-ru,
+.site-content-editor.cms-lang-mode-uk fieldset.cms-lang-en {
   display: none;
 }
 
 .product-admin-editor.cms-lang-mode-ru fieldset.cms-lang-uk,
-.site-content-editor.cms-lang-mode-ru fieldset.cms-lang-uk {
+.product-admin-editor.cms-lang-mode-ru fieldset.cms-lang-en,
+.site-content-editor.cms-lang-mode-ru fieldset.cms-lang-uk,
+.site-content-editor.cms-lang-mode-ru fieldset.cms-lang-en {
+  display: none;
+}
+
+.product-admin-editor.cms-lang-mode-en fieldset.cms-lang-uk,
+.product-admin-editor.cms-lang-mode-en fieldset.cms-lang-ru,
+.site-content-editor.cms-lang-mode-en fieldset.cms-lang-uk,
+.site-content-editor.cms-lang-mode-en fieldset.cms-lang-ru {
   display: none;
 }
 

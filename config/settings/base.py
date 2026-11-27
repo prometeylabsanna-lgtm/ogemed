@@ -111,11 +111,12 @@ LANGUAGE_CODE = "uk"
 LANGUAGES = [
     ("uk", "Українська"),
     ("ru", "Русский"),
+    ("en", "English"),
 ]
 
 MODELTRANSLATION_DEFAULT_LANGUAGE = "uk"
-MODELTRANSLATION_LANGUAGES = ("uk", "ru")
-MODELTRANSLATION_FALLBACK_LANGUAGES = {"default": ("uk", "ru")}
+MODELTRANSLATION_LANGUAGES = ("uk", "ru", "en")
+MODELTRANSLATION_FALLBACK_LANGUAGES = {"default": ("uk", "ru", "en"), "en": ("en", "uk")}
 
 LOCALE_PATHS = [BASE_DIR / "locale"]
 

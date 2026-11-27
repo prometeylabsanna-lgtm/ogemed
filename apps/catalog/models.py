@@ -7,7 +7,7 @@ from decimal import Decimal
 
 from apps.core.fields import OptimizedImageField
 from apps.core.image_processing import MAX_SIDE_LOGO, MAX_SIDE_PRODUCT
-from apps.core.mixins import LocalizedCharMixin, SeoFieldsMixin, TimeStampedModel
+from apps.core.mixins import LocalizedCharMixin, SeoFieldsMixin, TimeStampedModel, pick_localized
 
 from .labels import active_labels
 
@@ -30,6 +30,7 @@ class Category(TimeStampedModel, SeoFieldsMixin, LocalizedCharMixin):
     slug = models.SlugField(_("Slug"), max_length=120, unique=True)
     name_uk = models.CharField(_("Назва (UK)"), max_length=255)
     name_ru = models.CharField(_("Назва (RU)"), max_length=255, blank=True)
+    name_en = models.CharField(_("Назва (EN)"), max_length=255, blank=True)
     image = OptimizedImageField(
         _("Зображення"),
         upload_to="categories/",
@@ -42,6 +43,7 @@ class Category(TimeStampedModel, SeoFieldsMixin, LocalizedCharMixin):
     )
     description_uk = models.TextField(_("Опис (UK)"), blank=True)
     description_ru = models.TextField(_("Опис (RU)"), blank=True)
+    description_en = models.TextField(_("Опис (EN)"), blank=True)
     is_active = models.BooleanField(_("Активна"), default=True)
     sort_order = models.PositiveIntegerField(_("Порядок"), default=0)
 
@@ -77,10 +79,13 @@ class Brand(TimeStampedModel, SeoFieldsMixin, LocalizedCharMixin):
     slug = models.SlugField(_("Slug"), max_length=120, unique=True)
     name_uk = models.CharField(_("Назва (UK)"), max_length=255)
     name_ru = models.CharField(_("Назва (RU)"), max_length=255, blank=True)
+    name_en = models.CharField(_("Назва (EN)"), max_length=255, blank=True)
     tagline_uk = models.TextField(_("Короткий опис (UK)"), blank=True)
     tagline_ru = models.TextField(_("Короткий опис (RU)"), blank=True)
+    tagline_en = models.TextField(_("Короткий опис (EN)"), blank=True)
     description_uk = models.TextField(_("Опис / історія (UK)"), blank=True)
     description_ru = models.TextField(_("Опис / історія (RU)"), blank=True)
+    description_en = models.TextField(_("Опис / історія (EN)"), blank=True)
     cover_image = OptimizedImageField(
         _("Фото для каталогу"),
         upload_to="brands/covers/",
@@ -159,6 +164,7 @@ class Attribute(TimeStampedModel, LocalizedCharMixin):
     slug = models.SlugField(_("Slug"), max_length=80, unique=True)
     name_uk = models.CharField(_("Назва (UK)"), max_length=120)
     name_ru = models.CharField(_("Назва (RU)"), max_length=120, blank=True)
+    name_en = models.CharField(_("Назва (EN)"), max_length=120, blank=True)
     categories = models.ManyToManyField(
         "catalog.Category",
         blank=True,
@@ -192,6 +198,7 @@ class AttributeValue(TimeStampedModel, LocalizedCharMixin):
     slug = models.SlugField(_("Slug"), max_length=80)
     name_uk = models.CharField(_("Значення (UK)"), max_length=120)
     name_ru = models.CharField(_("Значення (RU)"), max_length=120, blank=True)
+    name_en = models.CharField(_("Значення (EN)"), max_length=120, blank=True)
     color_hex = models.CharField(_("Колір HEX"), max_length=7, blank=True)
     sort_order = models.PositiveIntegerField(_("Порядок"), default=0)
 
@@ -282,10 +289,13 @@ class Product(TimeStampedModel, SeoFieldsMixin, LocalizedCharMixin):
     stock = models.PositiveIntegerField(_("Залишок"), default=0)
     name_uk = models.CharField(_("Назва (UK)"), max_length=255)
     name_ru = models.CharField(_("Назва (RU)"), max_length=255, blank=True)
+    name_en = models.CharField(_("Назва (EN)"), max_length=255, blank=True)
     short_description_uk = models.TextField(_("Короткий опис (UK)"), blank=True)
     short_description_ru = models.TextField(_("Короткий опис (RU)"), blank=True)
+    short_description_en = models.TextField(_("Короткий опис (EN)"), blank=True)
     description_uk = models.TextField(_("Опис (UK)"), blank=True)
     description_ru = models.TextField(_("Опис (RU)"), blank=True)
+    description_en = models.TextField(_("Опис (EN)"), blank=True)
     brand = models.ForeignKey(
         Brand,
         on_delete=models.SET_NULL,
@@ -409,7 +419,9 @@ class Product(TimeStampedModel, SeoFieldsMixin, LocalizedCharMixin):
         parts = [
             self.name_uk,
             self.name_ru,
+            self.name_en,
             self.short_description_uk,
+            self.short_description_en,
             self.sku,
             self.barcode,
             self.brand.name_uk if self.brand_id else "",
@@ -465,6 +477,7 @@ class ProductVariant(TimeStampedModel):
     barcode = models.CharField(_("Штрихкод"), max_length=64, blank=True)
     label_uk = models.CharField(_("Модифікація (UK)"), max_length=120, blank=True)
     label_ru = models.CharField(_("Модифікація (RU)"), max_length=120, blank=True)
+    label_en = models.CharField(_("Модифікація (EN)"), max_length=120, blank=True)
     price = models.DecimalField(_("Ціна"), max_digits=10, decimal_places=2)
     old_price = models.DecimalField(
         _("Стара ціна"),
@@ -507,12 +520,7 @@ class ProductVariant(TimeStampedModel):
 
     @property
     def label(self) -> str:
-        from django.utils.translation import get_language
-
-        lang = (get_language() or "uk")[:2]
-        if lang == "ru" and self.label_ru:
-            return self.label_ru
-        return self.label_uk or self.label_ru
+        return pick_localized(self, "label")
 
     def effective_availability(self) -> str:
         return self.availability or self.product.availability
@@ -559,6 +567,7 @@ class ProductImage(TimeStampedModel):
     )
     alt_uk = models.CharField(_("Назва (UK)"), max_length=255, blank=True)
     alt_ru = models.CharField(_("Назва (RU)"), max_length=255, blank=True)
+    alt_en = models.CharField(_("Назва (EN)"), max_length=255, blank=True)
     is_main = models.BooleanField(_("Головне"), default=False)
     sort_order = models.PositiveIntegerField(_("Порядок"), default=0)
 
@@ -590,6 +599,7 @@ class LabelIcon(models.Model):
     key = models.SlugField(_("Ключ іконки"), max_length=64, unique=True)
     title_uk = models.CharField(_("Підпис (UK)"), max_length=120)
     title_ru = models.CharField(_("Підпис (RU)"), max_length=120, blank=True)
+    title_en = models.CharField(_("Підпис (EN)"), max_length=120, blank=True)
     image = OptimizedImageField(
         _("Зображення"),
         upload_to="label_icons/",
@@ -613,12 +623,7 @@ class LabelIcon(models.Model):
 
     @property
     def title(self) -> str:
-        from django.utils.translation import get_language
-
-        lang = (get_language() or "uk")[:2]
-        if lang == "ru" and self.title_ru:
-            return self.title_ru
-        return self.title_uk
+        return pick_localized(self, "title")
 
     @classmethod
     def ensure_defaults(cls) -> None:

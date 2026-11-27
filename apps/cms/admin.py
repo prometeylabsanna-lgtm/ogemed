@@ -44,7 +44,7 @@ class CMSPageAdmin(
             {
                 "classes": ("product-i18n-fields",),
                 "description": LANG_SWITCH_HTML,
-                "fields": ("title_uk", "body_uk", "title_ru", "body_ru"),
+                "fields": ("title_uk", "body_uk", "title_ru", "body_ru", "title_en", "body_en"),
             },
         ),
     )
@@ -57,7 +57,7 @@ class CMSPageAdmin(
         return False
 
     def formfield_for_dbfield(self, db_field, request, **kwargs):
-        if db_field.name in ("body_uk", "body_ru"):
+        if db_field.name in ("body_uk", "body_ru", "body_en"):
             kwargs["widget"] = TinyMCE(attrs={"cols": 80, "rows": 12})
         return super().formfield_for_dbfield(db_field, request, **kwargs)
 
@@ -79,7 +79,7 @@ class InfoPageSectionAdmin(
         ("layout", UkChoicesDropdownFilter),
         ("is_active", UkBooleanDropdownFilter),
     )
-    search_fields = ("heading_uk", "heading_ru", "body_uk", "body_ru")
+    search_fields = ("heading_uk", "heading_ru", "heading_en", "body_uk", "body_ru", "body_en")
     search_help_text = "Пошук…"
     ordering = ("page_key", "sort_order", "id")
     fieldsets = (
@@ -97,8 +97,11 @@ class InfoPageSectionAdmin(
                     "subheading_uk",
                     "body_uk",
                     "heading_ru",
+                    "heading_en",
                     "subheading_ru",
+                    "subheading_en",
                     "body_ru",
+                    "body_en",
                 ),
             },
         ),
@@ -150,7 +153,7 @@ class InfoPageSectionAdmin(
         return data
 
     def formfield_for_dbfield(self, db_field, request, **kwargs):
-        if db_field.name in ("body_uk", "body_ru"):
+        if db_field.name in ("body_uk", "body_ru", "body_en"):
             kwargs["widget"] = TinyMCE(attrs={"cols": 80, "rows": 18})
         return super().formfield_for_dbfield(db_field, request, **kwargs)
 
@@ -176,7 +179,9 @@ class InfoPageMetaAdmin(
                     "cta_title_uk",
                     "cta_text_uk",
                     "cta_title_ru",
+                    "cta_title_en",
                     "cta_text_ru",
+                    "cta_text_en",
                 ),
             },
         ),
@@ -189,8 +194,11 @@ class InfoPageMetaAdmin(
                     "note_steps_uk",
                     "note_text_uk",
                     "note_title_ru",
+                    "note_title_en",
                     "note_steps_ru",
+                    "note_steps_en",
                     "note_text_ru",
+                    "note_text_en",
                 ),
             },
         ),
@@ -224,8 +232,11 @@ class AboutContentAdmin(I18nLangTabsMixin, AdminFieldHintsMixin, ModelAdmin):
                     "hero_title_uk",
                     "hero_text_uk",
                     "hero_kicker_ru",
+                    "hero_kicker_en",
                     "hero_title_ru",
+                    "hero_title_en",
                     "hero_text_ru",
+                    "hero_text_en",
                 ),
             },
         ),
@@ -243,12 +254,19 @@ class AboutContentAdmin(I18nLangTabsMixin, AdminFieldHintsMixin, ModelAdmin):
                     "history_card_3_title_uk",
                     "history_card_3_body_uk",
                     "history_kicker_ru",
+                    "history_kicker_en",
                     "history_card_1_title_ru",
+                    "history_card_1_title_en",
                     "history_card_1_body_ru",
+                    "history_card_1_body_en",
                     "history_card_2_title_ru",
+                    "history_card_2_title_en",
                     "history_card_2_body_ru",
+                    "history_card_2_body_en",
                     "history_card_3_title_ru",
+                    "history_card_3_title_en",
                     "history_card_3_body_ru",
+                    "history_card_3_body_en",
                 ),
             },
         ),
@@ -270,16 +288,27 @@ class AboutContentAdmin(I18nLangTabsMixin, AdminFieldHintsMixin, ModelAdmin):
                     "philosophy_thesis_4_title_uk",
                     "philosophy_thesis_4_text_uk",
                     "philosophy_kicker_ru",
+                    "philosophy_kicker_en",
                     "philosophy_title_ru",
+                    "philosophy_title_en",
                     "philosophy_body_ru",
+                    "philosophy_body_en",
                     "philosophy_thesis_1_title_ru",
+                    "philosophy_thesis_1_title_en",
                     "philosophy_thesis_1_text_ru",
+                    "philosophy_thesis_1_text_en",
                     "philosophy_thesis_2_title_ru",
+                    "philosophy_thesis_2_title_en",
                     "philosophy_thesis_2_text_ru",
+                    "philosophy_thesis_2_text_en",
                     "philosophy_thesis_3_title_ru",
+                    "philosophy_thesis_3_title_en",
                     "philosophy_thesis_3_text_ru",
+                    "philosophy_thesis_3_text_en",
                     "philosophy_thesis_4_title_ru",
+                    "philosophy_thesis_4_title_en",
                     "philosophy_thesis_4_text_ru",
+                    "philosophy_thesis_4_text_en",
                 ),
             },
         ),
@@ -294,9 +323,13 @@ class AboutContentAdmin(I18nLangTabsMixin, AdminFieldHintsMixin, ModelAdmin):
                     "cta_catalog_label_uk",
                     "cta_contacts_label_uk",
                     "cta_title_ru",
+                    "cta_title_en",
                     "cta_text_ru",
+                    "cta_text_en",
                     "cta_catalog_label_ru",
+                    "cta_catalog_label_en",
                     "cta_contacts_label_ru",
+                    "cta_contacts_label_en",
                 ),
             },
         ),

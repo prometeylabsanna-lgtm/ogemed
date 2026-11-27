@@ -24,15 +24,15 @@ def canonical_for_request(request, *, path: str | None = None) -> str:
 
 
 def hreflang_map(request, *, path: str | None = None) -> dict[str, str]:
-    """Absolute alternate URLs for uk / ru / x-default (no query)."""
+    """Absolute alternate URLs for uk / ru / en / x-default (no query)."""
     base_path = path or request.path
-    uk = translate_path_for_language(base_path, "uk")
-    ru = translate_path_for_language(base_path, "ru")
-    uk = uk.split("?", 1)[0]
-    ru = ru.split("?", 1)[0]
+    uk = translate_path_for_language(base_path, "uk").split("?", 1)[0]
+    ru = translate_path_for_language(base_path, "ru").split("?", 1)[0]
+    en = translate_path_for_language(base_path, "en").split("?", 1)[0]
     return {
         "uk": absolute_url(uk),
         "ru": absolute_url(ru),
+        "en": absolute_url(en),
         "x_default": absolute_url(uk),
     }
 
