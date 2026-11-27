@@ -1,0 +1,114 @@
+{% extends "admin/base_site.html" %}
+{% load i18n static %}
+
+{% block extrastyle %}
+  {{ block.super }}
+  <link rel="stylesheet" href="{% static 'css/admin/product_import.css' %}">
+{% endblock %}
+
+{% block breadcrumbs %}
+<div class="breadcrumbs">
+  <a href="{% url 'admin:index' %}">Адмінка</a>
+  &rsaquo; <a href="{{ changelist_url }}">Товари</a>
+  &rsaquo; {{ title }}
+</div>
+{% endblock %}
+
+{% block content %}
+<section class="product-import">
+  <p class="product-import__lead">
+    Завантажте заповнену таблицю. Спочатку покажемо перевірку: які товари додадуться, які оновляться, де є помилки.
+    Запис на сайт відбудеться лише після кнопки «Записати товари».
+  </p>
+
+  <p class="product-import__actions">
+    <a class="product-import__template" href="{{ template_url }}">Завантажити шаблон</a>
+    <a href="{{ changelist_url }}">Повернутися до списку товарів</a>
+  </p>
+
+  {% if not confirmed %}
+  <form method="post" enctype="multipart/form-data" class="product-import__form" id="product-import-form">
+    {% csrf_token %}
+    <input type="hidden" name="action" value="preview">
+    <div class="product-import__field">
+      <label for="id_table">Таблиця товарів (.xlsx або .csv)</label>
+      <input type="file" name="table" id="id_table" accept=".xlsx,.xlsm,.csv" required>
+    </div>
+    <div class="product-import__field">
+      <label for="id_photos_zip">Фото архів ZIP (необовʼязково)</label>
+      <input type="file" name="photos_zip" id="id_photos_zip" accept=".zip">
+      <p class="product-import__hint">Імена файлів: SKU.jpg, SKU_2.jpg. Або вкажіть посилання на фото в колонці «Фото».</p>
+    </div>
+    <button type="submit" class="product-import__submit" id="product-import-submit">Перевірити файл</button>
+  </form>
+  {% endif %}
+
+  {% if report and report.file_error %}
+    <div class="product-import__error">
+      <strong>{{ report.file_error }}</strong>
+      {% if report.file_hint %}<p>{{ report.file_hint }}</p>{% endif %}
+    </div>
+  {% endif %}
+
+  {% if has_preview %}
+    <div class="product-import__summary">
+      <p>Нових: <strong>{{ report.created }}</strong></p>
+      <p>Оновлень: <strong>{{ report.updated }}</strong></p>
+      <p>З помилками: <strong>{{ report.errors }}</strong></p>
+    </div>
+
+    {% if not confirmed and report.ok_count %}
+    <form method="post" class="product-import__confirm">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="confirm">
+      <button type="submit" class="product-import__submit">Записати товари ({{ report.ok_count }} рядків)</button>
+      <button type="submit" name="action" value="cancel" class="product-import__cancel">Скасувати</button>
+    </form>
+    {% endif %}
+
+    <div class="product-import__table-wrap">
+      <table class="product-import__table">
+        <thead>
+          <tr>
+            <th>Рядок</th>
+            <th>SKU</th>
+            <th>Назва</th>
+            <th>Що буде</th>
+            <th>Коментар</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in report.rows %}
+          <tr class="is-{{ row.action }}">
+            <td>{{ row.row_number }}</td>
+            <td>{{ row.sku }}</td>
+            <td>{{ row.name }}</td>
+            <td>
+              {% if row.action == "new" %}Новий{% elif row.action == "update" %}Оновлення{% else %}Помилка{% endif %}
+            </td>
+            <td>
+              {% for issue in row.issues %}
+                <p{% if issue.level == "warning" %} class="is-warning"{% endif %}>{{ issue.message }}{% if issue.hint %} — {{ issue.hint }}{% endif %}</p>
+              {% empty %}
+                {% if row.action == "new" %}Додамо новий товар.{% elif row.action == "update" %}Оновимо наявний товар за цим SKU. Порожні клітинки не затруть уже заповнені поля.{% endif %}
+              {% endfor %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% endif %}
+</section>
+<script>
+  (function () {
+    var form = document.getElementById("product-import-form");
+    var button = document.getElementById("product-import-submit");
+    if (!form || !button) return;
+    form.addEventListener("submit", function () {
+      button.disabled = true;
+      button.textContent = "Перевіряю…";
+    });
+  })();
+</script>
+{% endblock %}

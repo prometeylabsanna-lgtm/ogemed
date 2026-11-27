@@ -12,3 +12,6 @@ SECRET_KEY = env(
 ALLOWED_HOSTS = env.list("ALLOWED_HOSTS", default=["127.0.0.1", "localhost"])
 
 EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
+
+# runserver in this checkout is 127.0.0.1:8042 (canonical/hreflang)
+SITE_URL = env("SITE_URL", default="http://127.0.0.1:8042")

@@ -14,6 +14,7 @@ from apps.core.admin_slug import SlugLockAdminMixin
 from apps.core.admin_widgets import IMAGE_FORMFIELD_OVERRIDES
 from apps.core.image_processing import thumb_url
 
+from .admin_import import import_urls
 from .admin_product_actions import PRODUCT_ADMIN_ACTIONS
 from .admin_product_filters import PRODUCT_ATTRIBUTE_ADMIN_FILTERS
 from .admin_product_form import ProductAdminForm, attribute_select_field_names
@@ -45,6 +46,7 @@ class ProductAdmin(
     SlugLockAdminMixin, AdminFieldHintsMixin, DropdownFiltersMixin, ModelAdmin
 ):
     change_form_template = "admin/catalog/product/change_form.html"
+    change_list_template = "admin/catalog/product/change_list.html"
     form = ProductAdminForm
     formfield_overrides = IMAGE_FORMFIELD_OVERRIDES
     slug_fallback = "product"
@@ -68,7 +70,7 @@ class ProductAdmin(
         *PRODUCT_ATTRIBUTE_ADMIN_FILTERS,
     )
     actions = (*PRODUCT_ADMIN_ACTIONS, delete_selected)
-    search_fields = ("name_uk", "name_ru", "slug", "sku", "barcode", "search_text")
+    search_fields = ("name_uk", "name_ru", "name_en", "slug", "sku", "barcode", "search_text")
     filter_horizontal = ("related_products",)
     inlines = [ProductImageInline]
     fieldsets = (
@@ -122,10 +124,15 @@ class ProductAdmin(
                     "seo_title_uk",
                     "seo_description_uk",
                     "name_ru",
+                    "name_en",
                     "short_description_ru",
+                    "short_description_en",
                     "description_ru",
+                    "description_en",
                     "seo_title_ru",
+                    "seo_title_en",
                     "seo_description_ru",
+                    "seo_description_en",
                 ),
             },
         ),
@@ -164,6 +171,9 @@ class ProductAdmin(
             "js/admin/slug_lock.js",
         )
 
+    def get_urls(self):
+        return import_urls(self) + super().get_urls()
+
     def get_fieldsets(self, request, obj=None):
         fieldsets = list(super().get_fieldsets(request, obj))
         attr_fields = attribute_select_field_names()
@@ -197,14 +207,19 @@ class ProductAdmin(
         label_map = {
             "name_uk": "Назва",
             "name_ru": "Назва",
+            "name_en": "Назва",
             "short_description_uk": "Короткий опис",
             "short_description_ru": "Короткий опис",
+            "short_description_en": "Короткий опис",
             "description_uk": "Опис",
             "description_ru": "Опис",
+            "description_en": "Опис",
             "seo_title_uk": "SEO title",
             "seo_title_ru": "SEO title",
+            "seo_title_en": "SEO title",
             "seo_description_uk": "SEO description",
             "seo_description_ru": "SEO description",
+            "seo_description_en": "SEO description",
         }
         for name, label in label_map.items():
             if name in form.base_fields:
@@ -263,7 +278,7 @@ class LabelIconAdmin(AdminFieldHintsMixin, ModelAdmin):
             {
                 "classes": ("product-i18n-fields",),
                 "description": LABEL_LANG_SWITCH_HTML,
-                "fields": ("title_uk", "title_ru"),
+                "fields": ("title_uk", "title_ru", "title_en"),
             },
         ),
     )
@@ -275,7 +290,7 @@ class LabelIconAdmin(AdminFieldHintsMixin, ModelAdmin):
 
     def get_form(self, request, obj=None, **kwargs):
         form = super().get_form(request, obj, **kwargs)
-        for name in ("title_uk", "title_ru"):
+        for name in ("title_uk", "title_ru", "title_en"):
             if name in form.base_fields:
                 form.base_fields[name].label = "Підпис"
         return form

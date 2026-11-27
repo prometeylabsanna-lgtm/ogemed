@@ -1,0 +1,100 @@
+.product-import {
+  max-width: 72rem;
+}
+
+.product-import__lead,
+.product-import__hint {
+  max-width: 62ch;
+  line-height: 1.5;
+}
+
+.product-import__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+  align-items: center;
+  margin: 1rem 0 1.5rem;
+}
+
+.product-import__template,
+.product-import__submit {
+  display: inline-block;
+  padding: 0.55rem 1rem;
+  border-radius: 0.4rem;
+  background: rgb(var(--color-primary-600));
+  color: #fff;
+  text-decoration: none;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+.product-import__form,
+.product-import__confirm {
+  display: grid;
+  gap: 1rem;
+  margin: 0 0 1.5rem;
+}
+
+.product-import__field label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.product-import__cancel {
+  margin-left: 0.75rem;
+  padding: 0.55rem 1rem;
+  border-radius: 0.4rem;
+  border: 1px solid rgb(var(--color-base-300));
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+
+.product-import__summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  margin: 0 0 1rem;
+}
+
+.product-import__error {
+  padding: 0.85rem 1rem;
+  border-radius: 0.4rem;
+  background: #fdecea;
+  margin-bottom: 1rem;
+}
+
+.product-import__table-wrap {
+  overflow-x: auto;
+}
+
+.product-import__table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.product-import__table th,
+.product-import__table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.55rem 0.7rem;
+  border-bottom: 1px solid rgb(var(--color-base-200));
+}
+
+.product-import__table tr.is-error td {
+  background: #fdecea;
+}
+
+.product-import__table tr.is-new td {
+  background: #eef8f0;
+}
+
+.product-import__table tr.is-update td {
+  background: #f4f7fb;
+}
+
+.product-import__table td p {
+  margin: 0 0 0.35rem;
+}
