@@ -9,14 +9,19 @@ def _lang() -> str:
     return (get_language() or "uk")[:2]
 
 
-def _pick(uk: str, ru: str) -> str:
-    return ru if _lang() == "ru" and ru else uk
+def _pick(uk: str, ru: str, en: str = "") -> str:
+    lang = _lang()
+    if lang == "en" and en:
+        return en
+    if lang == "ru" and ru:
+        return ru
+    return uk
 
 
 def privacy_sections() -> list[dict[str, str]]:
     return [
         {
-            "title": _pick("1. Хто обробляє дані", "1. Кто обрабатывает данные"),
+            "title": _pick("1. Хто обробляє дані", "1. Кто обрабатывает данные", '1. Who processes the data'),
             "body": _pick(
                 "Контролер персональних даних — інтернет-магазин OGEMED for you "
                 "(далі — «Ми»). Контакт для звернень щодо персональних даних: "
@@ -26,13 +31,13 @@ def privacy_sections() -> list[dict[str, str]]:
                 "(далее — «Мы»). Контакт для обращений по персональным данным: "
                 "hello@ogemed.ua, телефон +380 44 123 45 67 "
                 "(демо-реквизиты; будут обновлены).",
-            ),
+            'The personal-data controller is the OGEMED for you online store (hereinafter “We”). Contact for personal-data requests: hello@ogemed.ua, phone +380 44 123 45 67 (demo details; to be updated).'),
         },
         {
             "title": _pick(
                 "2. Які дані ми збираємо",
                 "2. Какие данные мы собираем",
-            ),
+            '2. What data we collect'),
             "body": _pick(
                 "Під час оформлення замовлення, заявки на дзвінок або "
                 "реєстрації можемо отримувати: ПІБ, номер телефону, email, "
@@ -44,13 +49,13 @@ def privacy_sections() -> list[dict[str, str]]:
                 "адрес доставки, город / отделение Новой Почты, историю "
                 "заказов, технические данные (IP, cookies, тип устройства) для "
                 "работы сайта и аналитики.",
-            ),
+            'When you place an order, request a call or register, we may receive: your name, phone number, email, delivery address, city / Nova Poshta branch, order history, and technical data (IP, cookies, device type) needed for the site and analytics.'),
         },
         {
             "title": _pick(
                 "3. Мета і підстави обробки",
                 "3. Цель и основания обработки",
-            ),
+            '3. Purpose and legal grounds'),
             "body": _pick(
                 "Дані обробляємо, щоб: прийняти й виконати замовлення; "
                 "звʼязатися щодо доставки / оплати; провести оплату через "
@@ -64,13 +69,13 @@ def privacy_sections() -> list[dict[str, str]]:
                 "законодательства. Основания — исполнение договора (оферты), "
                 "согласие пользователя и законные интересы сервиса в пределах "
                 "Закона Украины «О защите персональных данных».",
-            ),
+            'We process data in order to: accept and fulfil an order; contact you about delivery / payment; process a Monobank payment; reply to enquiries; and meet legal requirements. The grounds are performance of a contract (the offer), the user’s consent, and the legitimate interests of the service, within Ukraine’s Law on Personal Data Protection.'),
         },
         {
             "title": _pick(
                 "4. Передача третім сторонам",
                 "4. Передача третьим сторонам",
-            ),
+            '4. Sharing with third parties'),
             "body": _pick(
                 "Дані можуть передаватися лише для виконання замовлення: "
                 "Новій Пошті (доставка), Monobank / платіжному провайдеру "
@@ -80,10 +85,10 @@ def privacy_sections() -> list[dict[str, str]]:
                 "Новой Почте (доставка), Monobank / платёжному провайдеру "
                 "(оплата), хостинг-/email-провайдерам, государственным органам — "
                 "только по законному требованию. Мы не продаём персональные данные.",
-            ),
+            'Data may be shared only to fulfil an order: with Nova Poshta (delivery), Monobank / a payment provider (payment), hosting / email providers, and public authorities — only when legally required. We do not sell personal data.'),
         },
         {
-            "title": _pick("5. Cookies", "5. Cookies"),
+            "title": _pick("5. Cookies", "5. Cookies", '5. Cookies'),
             "body": _pick(
                 "Сайт використовує необхідні cookies для сесії кошика, "
                 "авторизації та безпеки, а також (за наявності) аналітичні "
@@ -95,10 +100,10 @@ def privacy_sections() -> list[dict[str, str]]:
                 "cookies для улучшения сервиса. Вы можете ограничить cookies "
                 "в настройках браузера; часть функций сайта может "
                 "стать недоступной.",
-            ),
+            'The site uses necessary cookies for the cart session, sign-in and security, and (where used) analytics cookies to improve the service. You can restrict cookies in your browser settings; some site features may then be unavailable.'),
         },
         {
-            "title": _pick("6. Ваші права", "6. Ваши права"),
+            "title": _pick("6. Ваші права", "6. Ваши права", '6. Your rights'),
             "body": _pick(
                 "Ви можете звернутися з запитом на доступ, виправлення, "
                 "видалення або обмеження обробки персональних даних, а також "
@@ -110,10 +115,10 @@ def privacy_sections() -> list[dict[str, str]]:
                 "отозвать согласие (если обработка основана на согласии), "
                 "напишите на hello@ogemed.ua. Ответ предоставляем в сроки, "
                 "предусмотренные законодательством.",
-            ),
+            'You may request access to, correction, deletion or restriction of processing of your personal data, and you may withdraw consent (where processing is based on consent) by writing to hello@ogemed.ua. We reply within the time limits set by law.'),
         },
         {
-            "title": _pick("7. Зберігання", "7. Хранение"),
+            "title": _pick("7. Зберігання", "7. Хранение", '7. Retention'),
             "body": _pick(
                 "Дані замовлень зберігаємо стільки, скільки потрібно для "
                 "виконання договору, бухгалтерського та податкового обліку "
@@ -123,7 +128,7 @@ def privacy_sections() -> list[dict[str, str]]:
                 "исполнения договора, бухгалтерского и налогового учёта "
                 "и разрешения споров, после чего удаляем или обезличиваем "
                 "в пределах закона.",
-            ),
+            'We keep order data for as long as needed to perform the contract, meet accounting and tax obligations, and resolve disputes, after which we delete or anonymise it as required by law.'),
         },
     ]
 
@@ -131,7 +136,7 @@ def privacy_sections() -> list[dict[str, str]]:
 def offer_sections() -> list[dict[str, str]]:
     return [
         {
-            "title": _pick("1. Загальні положення", "1. Общие положения"),
+            "title": _pick("1. Загальні положення", "1. Общие положения", '1. General provisions'),
             "body": _pick(
                 "Ця Публічна оферта є пропозицією інтернет-магазину "
                 "OGEMED for you (далі — Продавець) укласти договір купівлі-продажу "
@@ -145,10 +150,10 @@ def offer_sections() -> list[dict[str, str]]:
                 "заказа на сайте. Реквизиты Продавца (ЕГРПОУ / ФЛП, "
                 "юридический адрес) будут добавлены позже; сейчас контакт: "
                 "hello@ogemed.ua, +380 44 123 45 67.",
-            ),
+            'This Public Offer is a proposal by the OGEMED for you online store (the Seller) to enter into a distance contract for the sale of goods. Acceptance of the offer is placing an order on the site. The Seller’s details (EDRPOU / sole proprietor, legal address) will be added later; the current contact is hello@ogemed.ua, +380 44 123 45 67.'),
         },
         {
-            "title": _pick("2. Предмет договору", "2. Предмет договора"),
+            "title": _pick("2. Предмет договору", "2. Предмет договора", '2. Subject of the contract'),
             "body": _pick(
                 "Продавець передає, а Покупець оплачує та приймає товари "
                 "з каталогу на момент оформлення замовлення. Опис, ціна "
@@ -158,13 +163,13 @@ def offer_sections() -> list[dict[str, str]]:
                 "из каталога на момент оформления заказа. Описание, цена "
                 "и наличие указаны на странице товара; в случае ошибки "
                 "в цене менеджер уточняет условия до отправки.",
-            ),
+            'The Seller transfers, and the Buyer pays for and accepts, goods from the catalogue as at the time the order is placed. The description, price and availability are stated on the product page; if the price is wrong, a manager will confirm the terms before shipment.'),
         },
         {
             "title": _pick(
                 "3. Оформлення замовлення",
                 "3. Оформление заказа",
-            ),
+            '3. Placing an order'),
             "body": _pick(
                 "Замовлення оформлюється через кошик сайту: Покупець "
                 "вказує контактні дані, спосіб доставки (Нова Пошта — "
@@ -178,10 +183,10 @@ def offer_sections() -> list[dict[str, str]]:
                 "(Monobank или оплата при получении). Договор считается "
                 "заключённым с момента подтверждения заказа Продавцом "
                 "(статус в кабинете / сообщение / начало комплектации).",
-            ),
+            'Orders are placed through the site cart: the Buyer enters contact details, a delivery method (Nova Poshta — branch / parcel locker or courier) and a payment method (Monobank or pay on delivery). The contract is concluded when the Seller confirms the order (account status / a message / packing begins).'),
         },
         {
-            "title": _pick("4. Ціна і оплата", "4. Цена и оплата"),
+            "title": _pick("4. Ціна і оплата", "4. Цена и оплата", '4. Price and payment'),
             "body": _pick(
                 "Ціна вказана в гривнях і дійсна на момент оформлення. "
                 "Оплата онлайн — через Monobank. Оплата при отриманні — "
@@ -193,10 +198,10 @@ def offer_sections() -> list[dict[str, str]]:
                 "по правилам Новой Почты (возможна комиссия перевозчика). "
                 "Стоимость доставки не входит в цену товара, если иное "
                 "не указано отдельно, и оплачивается по тарифам НП.",
-            ),
+            'Prices are shown in hryvnia and are valid at the time of checkout. Online payment is via Monobank. Pay-on-delivery follows Nova Poshta rules (the carrier may charge a fee). Delivery is not included in the product price unless stated otherwise, and is paid at Nova Poshta rates.'),
         },
         {
-            "title": _pick("5. Доставка", "5. Доставка"),
+            "title": _pick("5. Доставка", "5. Доставка", '5. Delivery'),
             "body": _pick(
                 "Доставка здійснюється службою Нова Пошта по Україні. "
                 "Ризик випадкового пошкодження / втрати переходить до "
@@ -210,13 +215,13 @@ def offer_sections() -> list[dict[str, str]]:
                 "случаев, когда претензия оформлена по правилам НП "
                 "и подтверждена. Сроки доставки — ориентировочные и зависят "
                 "от перевозчика.",
-            ),
+            'Delivery is provided by Nova Poshta across Ukraine. The risk of accidental damage or loss passes to the Buyer when the parcel is handed to the carrier, except where a claim is filed under Nova Poshta rules and is confirmed. Delivery times are indicative and depend on the carrier.'),
         },
         {
             "title": _pick(
                 "6. Повернення і якість",
                 "6. Возврат и качество",
-            ),
+            '6. Returns and quality'),
             "body": _pick(
                 "Умови повернення та обміну викладені на сторінці "
                 "«Повернення». Парфумерно-косметичні товари належної "
@@ -228,13 +233,13 @@ def offer_sections() -> list[dict[str, str]]:
                 "качества не подлежат обмену / возврату согласно "
                 "перечню КМУ № 172. Товары ненадлежащего качества "
                 "рассматриваются по Закону «О защите прав потребителей».",
-            ),
+            'Return and exchange terms are set out on the Returns page. Perfumery and cosmetic products of proper quality cannot be exchanged or returned under Cabinet of Ministers list No. 172. Goods of inadequate quality are handled under the Law on Consumer Rights Protection.'),
         },
         {
             "title": _pick(
                 "7. Відповідальність сторін",
                 "7. Ответственность сторон",
-            ),
+            '7. Liability of the parties'),
             "body": _pick(
                 "Продавець не відповідає за затримки через форс-мажор, "
                 "дії перевізника чи некоректні дані доставки, вказані "
@@ -246,13 +251,13 @@ def offer_sections() -> list[dict[str, str]]:
                 "Покупателем. Покупатель отвечает за достоверность контактов "
                 "и своевременное получение посылки. Споры решаются путём "
                 "переговоров, а при невозможности — согласно законодательству Украины.",
-            ),
+            'The Seller is not liable for delays caused by force majeure, the carrier, or incorrect delivery details provided by the Buyer. The Buyer is responsible for the accuracy of contact details and for collecting the parcel on time. Disputes are resolved by negotiation and, if that is not possible, under the laws of Ukraine.'),
         },
         {
             "title": _pick(
                 "8. Зміни оферти",
                 "8. Изменения оферты",
-            ),
+            '8. Changes to the offer'),
             "body": _pick(
                 "Продавець може оновлювати текст оферти, публікуючи нову "
                 "редакцію на цій сторінці. Для замовлень діє редакція, "
@@ -262,6 +267,6 @@ def offer_sections() -> list[dict[str, str]]:
                 "редакцию на этой странице. Для заказов действует редакция, "
                 "актуальная на момент оформления. Реквизиты Продавца будут "
                 "дополнены после получения официальных данных.",
-            ),
+            'The Seller may update the offer by publishing a new version on this page. Orders are governed by the version in force when they are placed. The Seller’s legal details will be completed once official data is received.'),
         },
     ]

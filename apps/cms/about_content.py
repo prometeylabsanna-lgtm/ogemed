@@ -28,7 +28,7 @@ class AboutContent(models.Model):
         _("Надпис над заголовком [EN]"),
         max_length=80,
         blank=True,
-        default="OGEMED for you",
+        default='OGEMED for you',
     )
     hero_title_uk = models.CharField(
         _("Заголовок банера [UA]"),
@@ -46,7 +46,7 @@ class AboutContent(models.Model):
         _("Заголовок банера [EN]"),
         max_length=160,
         blank=True,
-        default="Красота с заботой о вас",
+        default='Beauty made with care for you',
     )
     hero_text_uk = models.TextField(
         _("Текст банера [UA]"),
@@ -68,8 +68,8 @@ class AboutContent(models.Model):
         _("Текст банера [EN]"),
         blank=True,
         default=(
-            "Мы помогаем выбрать уход, которому можно доверять — "
-            "спокойно, честно и с вниманием к вашей коже."
+            'We help you choose care you can trust — calmly, honestly, and with '
+            'attention to your skin.'
         ),
     )
     hero_image = OptimizedImageField(
@@ -98,7 +98,7 @@ class AboutContent(models.Model):
         _("Надпис секції «Історія» [EN]"),
         max_length=80,
         blank=True,
-        default="История",
+        default='Our story',
     )
     history_title_uk = models.CharField(
         _("Історія заголовок (UK)"),
@@ -116,7 +116,7 @@ class AboutContent(models.Model):
         _("Історія заголовок (EN)"),
         max_length=160,
         blank=True,
-        default="Как появился OGEMED for you",
+        default='How OGEMED for you began',
     )
     history_body_uk = models.TextField(
         _("Історія текст (UK, запасний)"),
@@ -155,7 +155,7 @@ class AboutContent(models.Model):
         _("Картка 1 — заголовок (EN)"),
         max_length=160,
         blank=True,
-        default="Как появился OGEMED for you",
+        default='How OGEMED for you began',
     )
     history_card_1_body_uk = models.TextField(
         _("Картка 1 — текст (UK)"),
@@ -185,12 +185,12 @@ class AboutContent(models.Model):
         _("Картка 1 — текст (EN)"),
         blank=True,
         default=(
-            "OGEMED for you родился из простого желания — сделать выбор "
-            "косметики понятным и спокойным. Вместо хаоса обещаний мы "
-            "хотели собрать пространство, где можно спокойно выбрать уход.\n\n"
-            "Сначала это были рекомендации друзьям и близким. Затем — "
-            "каталог брендов, которым мы доверяем сами, и сервис с вниманием "
-            "к деталям: от состава до условий хранения."
+            'OGEMED for you began with a simple wish — to make choosing cosmetics '
+            'clear and calm. Instead of a jumble of promises, we wanted a space '
+            'where you can choose your routine without pressure.\n\n'
+            'At first these were recommendations for friends and family. Later — a '
+            'catalogue of brands we trust ourselves, and a service that pays '
+            'attention to the details: from the formula to storage conditions.'
         ),
     )
     history_card_2_title_uk = models.CharField(
@@ -209,7 +209,7 @@ class AboutContent(models.Model):
         _("Картка 2 — заголовок (EN)"),
         max_length=160,
         blank=True,
-        default="Что мы отбираем для каталога",
+        default='What we select for the catalogue',
     )
     history_card_2_body_uk = models.TextField(
         _("Картка 2 — текст (UK)"),
@@ -239,12 +239,12 @@ class AboutContent(models.Model):
         _("Картка 2 — текст (EN)"),
         blank=True,
         default=(
-            "Мы смотрим не только на «красивую банку». Важны состав, "
-            "репутация производителя, логистика и то, как средство "
-            "работает в ежедневной рутине — без лишнего шума и давления.\n\n"
-            "Каждый бренд в каталоге проходит внутренний отбор: "
-            "понятны ли описания, честны ли ожидания, удобно ли "
-            "объяснить клиенту, зачем именно этот продукт."
+            'We look at more than a beautiful jar. What matters is the formula, the '
+            'maker’s reputation, logistics, and how the product works in a daily '
+            'routine — without extra noise or pressure.\n\n'
+            'Every brand in the catalogue goes through an internal review: are the '
+            'descriptions clear, are the expectations honest, and can we explain to '
+            'a client why this product in particular.'
         ),
     )
     history_card_3_title_uk = models.CharField(
@@ -263,7 +263,7 @@ class AboutContent(models.Model):
         _("Картка 3 — заголовок (EN)"),
         max_length=160,
         blank=True,
-        default="Как сопровождаем заказ",
+        default='How we support your order',
     )
     history_card_3_body_uk = models.TextField(
         _("Картка 3 — текст (UK)"),
@@ -293,12 +293,12 @@ class AboutContent(models.Model):
         _("Картка 3 — текст (EN)"),
         blank=True,
         default=(
-            "Мы рядом на каждом шаге: поможем с подбором, "
-            "подскажем по доставке Новой Почтой или курьером "
-            "и ответим после получения, если что-то нужно уточнить.\n\n"
-            "OGEMED for you — это не только витрина. Это забота о том, "
-            "чтобы путь от выбора до вашей полки в Украине был "
-            "спокойным, понятным и без лишних сюрпризов."
+            'We are with you at every step: we help you choose, advise on Nova '
+            'Poshta or courier delivery, and follow up after the parcel arrives if '
+            'anything needs clarifying.\n\n'
+            'OGEMED for you is more than a storefront. It is care so that the path '
+            'from choosing a product to your shelf in Ukraine stays calm, clear, '
+            'and free of unwelcome surprises.'
         ),
     )
 
@@ -320,7 +320,7 @@ class AboutContent(models.Model):
         _("Надпис секції «Філософія» [EN]"),
         max_length=80,
         blank=True,
-        default="Философия ухода",
+        default='Care philosophy',
     )
     philosophy_title_uk = models.CharField(
         _("Філософія заголовок (UK)"),
@@ -338,7 +338,7 @@ class AboutContent(models.Model):
         _("Філософія заголовок (EN)"),
         max_length=160,
         blank=True,
-        default="Меньше шума — больше внимания к коже",
+        default='Less noise — more attention to the skin',
     )
     philosophy_body_uk = models.TextField(
         _("Філософія вступ (UK)"),
@@ -353,7 +353,7 @@ class AboutContent(models.Model):
     philosophy_body_en = models.TextField(
         _("Філософія вступ (EN)"),
         blank=True,
-        default="Три принципа, из которых мы собираем каталог и сервис.",
+        default='Three principles that shape our catalogue and service.',
     )
     philosophy_image = OptimizedImageField(
         _("Філософія зображення"),
@@ -377,7 +377,7 @@ class AboutContent(models.Model):
         _("Теза 1 — заголовок (EN)"),
         max_length=120,
         blank=True,
-        default="Забота",
+        default='Care',
     )
     philosophy_thesis_1_text_uk = models.TextField(
         _("Теза 1 — текст (UK)"),
@@ -392,7 +392,7 @@ class AboutContent(models.Model):
     philosophy_thesis_1_text_en = models.TextField(
         _("Теза 1 — текст (EN)"),
         blank=True,
-        default="Мягкий подход к коже без лишнего давления.",
+        default='A gentle approach to skin, without extra pressure.',
     )
     philosophy_thesis_2_title_uk = models.CharField(
         _("Теза 2 — заголовок (UK)"),
@@ -410,7 +410,7 @@ class AboutContent(models.Model):
         _("Теза 2 — заголовок (EN)"),
         max_length=120,
         blank=True,
-        default="Доверие",
+        default='Trust',
     )
     philosophy_thesis_2_text_uk = models.TextField(
         _("Теза 2 — текст (UK)"),
@@ -425,7 +425,7 @@ class AboutContent(models.Model):
     philosophy_thesis_2_text_en = models.TextField(
         _("Теза 2 — текст (EN)"),
         blank=True,
-        default="Честные составы и бренды, которым мы доверяем сами.",
+        default='Honest formulas and brands we trust ourselves.',
     )
     philosophy_thesis_3_title_uk = models.CharField(
         _("Теза 3 — заголовок (UK)"),
@@ -443,7 +443,7 @@ class AboutContent(models.Model):
         _("Теза 3 — заголовок (EN)"),
         max_length=120,
         blank=True,
-        default="Баланс",
+        default='Balance',
     )
     philosophy_thesis_3_text_uk = models.TextField(
         _("Теза 3 — текст (UK)"),
@@ -458,7 +458,7 @@ class AboutContent(models.Model):
     philosophy_thesis_3_text_en = models.TextField(
         _("Теза 3 — текст (EN)"),
         blank=True,
-        default="Мера между эффективностью и мягкостью — без крайностей.",
+        default='A measure between efficacy and gentleness — without extremes.',
     )
     philosophy_thesis_4_title_uk = models.CharField(
         _("Теза 4 — заголовок (UK)"),
@@ -476,7 +476,7 @@ class AboutContent(models.Model):
         _("Теза 4 — заголовок (EN)"),
         max_length=120,
         blank=True,
-        default="Уверенный выбор",
+        default='Confident choice',
     )
     philosophy_thesis_4_text_uk = models.TextField(
         _("Теза 4 — текст (UK)"),
@@ -491,7 +491,7 @@ class AboutContent(models.Model):
     philosophy_thesis_4_text_en = models.TextField(
         _("Теза 4 — текст (EN)"),
         blank=True,
-        default="Спокойствие в решении вместо усталости от бесконечного шума.",
+        default='Calm in the decision, instead of fatigue from endless noise.',
     )
 
     # —— Нижній заклик ——
@@ -512,7 +512,7 @@ class AboutContent(models.Model):
         _("Заголовок нижнього блоку [EN]"),
         max_length=160,
         blank=True,
-        default="Готовы найти свой уход?",
+        default='Ready to find your routine?',
     )
     cta_text_uk = models.TextField(
         _("Текст нижнього блоку [UA]"),
@@ -534,8 +534,8 @@ class AboutContent(models.Model):
         _("Текст нижнього блоку [EN]"),
         blank=True,
         default=(
-            "Посмотрите каталог или напишите нам — подскажем по бренду, "
-            "типу кожи или доставке."
+            'Browse the catalogue or write to us — we will advise on the brand, '
+            'skin type, or delivery.'
         ),
     )
     cta_catalog_label_uk = models.CharField(
@@ -554,7 +554,7 @@ class AboutContent(models.Model):
         _("Кнопка «До каталогу» [EN]"),
         max_length=80,
         blank=True,
-        default="В каталог",
+        default='To the catalog',
     )
     cta_contacts_label_uk = models.CharField(
         _("Кнопка «Контакти» [UA]"),
@@ -572,7 +572,7 @@ class AboutContent(models.Model):
         _("Кнопка «Контакти» [EN]"),
         max_length=80,
         blank=True,
-        default="Контакты",
+        default='Contacts',
     )
 
     updated_at = models.DateTimeField(_("Оновлено"), auto_now=True)

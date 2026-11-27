@@ -155,53 +155,62 @@ def meta_for_page(page_key: str) -> dict:
         }
 
     from django.utils.translation import get_language
+    from apps.core.data.english_translations import META_FALLBACKS
 
-    is_ru = (get_language() or "uk")[:2] == "ru"
+    lang = (get_language() or "uk")[:2]
 
     if page_key == "shipping":
+        en = META_FALLBACKS["shipping"]
         return {
-            "cta_title": (
-                "Нужна помощь с заказом?" if is_ru else "Потрібна допомога із замовленням?"
+            "cta_title": en["cta_title"] if lang == "en" else (
+                "Нужна помощь с заказом?" if lang == "ru" else "Потрібна допомога із замовленням?"
             ),
-            "cta_text": (
+            "cta_text": en["cta_text"] if lang == "en" else (
                 "Уточним доставку Новой Почтой, оплату Monobank или статус ТТН."
-                if is_ru
+                if lang == "ru"
                 else "Уточнимо доставку Новою Поштою, оплату Monobank або статус ТТН."
             ),
             "info_note": hardcoded.shipping_note(),
         }
     if page_key == "returns":
+        en = META_FALLBACKS["returns"]
         return {
-            "cta_title": (
-                "Есть вопрос по возврату?" if is_ru else "Є питання щодо повернення?"
+            "cta_title": en["cta_title"] if lang == "en" else (
+                "Есть вопрос по возврату?" if lang == "ru" else "Є питання щодо повернення?"
             ),
-            "cta_text": (
+            "cta_text": en["cta_text"] if lang == "en" else (
                 "Напишите номер заказа — разберём брак, ошибку комплектации "
                 "или повреждение в пути."
-                if is_ru
+                if lang == "ru"
                 else "Напишіть номер замовлення — розберемо брак, помилку "
                 "комплектації чи пошкодження в дорозі."
             ),
             "info_note": None,
         }
     if page_key == "privacy":
+        en = META_FALLBACKS["privacy"]
         return {
-            "cta_title": "Вопросы по данным?" if is_ru else "Питання щодо даних?",
-            "cta_text": (
+            "cta_title": en["cta_title"] if lang == "en" else (
+                "Вопросы по данным?" if lang == "ru" else "Питання щодо даних?"
+            ),
+            "cta_text": en["cta_text"] if lang == "en" else (
                 "Напишите на hello@ogemed.ua или оставьте заявку — ответим "
                 "в рабочие часы."
-                if is_ru
+                if lang == "ru"
                 else "Напишіть на hello@ogemed.ua або залиште заявку — відповімо "
                 "у робочі години."
             ),
             "info_note": None,
         }
     if page_key == "offer":
+        en = META_FALLBACKS["offer"]
         return {
-            "cta_title": "Нужны уточнения?" if is_ru else "Потрібні уточнення?",
-            "cta_text": (
+            "cta_title": en["cta_title"] if lang == "en" else (
+                "Нужны уточнения?" if lang == "ru" else "Потрібні уточнення?"
+            ),
+            "cta_text": en["cta_text"] if lang == "en" else (
                 "По условиям договора, доставке или оплате — менеджер на связи."
-                if is_ru
+                if lang == "ru"
                 else "Щодо умов договору, доставки чи оплати — менеджер на звʼязку."
             ),
             "info_note": None,
@@ -220,8 +229,10 @@ def seed_payloads() -> list[dict]:
         uk_items = getter()
         activate("ru")
         ru_items = getter()
+        activate("en")
+        en_items = getter()
         deactivate()
-        for i, (uk, ru) in enumerate(zip(uk_items, ru_items)):
+        for i, (uk, ru, en) in enumerate(zip(uk_items, ru_items, en_items)):
             payloads.append(
                 {
                     "page_key": page_key,
@@ -229,10 +240,13 @@ def seed_payloads() -> list[dict]:
                     "sort_order": i,
                     "heading_uk": uk["label"],
                     "heading_ru": ru["label"],
+                    "heading_en": en["label"],
                     "subheading_uk": uk.get("value", ""),
                     "subheading_ru": ru.get("value", ""),
+                    "subheading_en": en.get("value", ""),
                     "body_uk": _plain_to_html(uk.get("text", "")),
                     "body_ru": _plain_to_html(ru.get("text", "")),
+                    "body_en": _plain_to_html(en.get("text", "")),
                 }
             )
 
@@ -241,8 +255,10 @@ def seed_payloads() -> list[dict]:
         uk_items = getter()
         activate("ru")
         ru_items = getter()
+        activate("en")
+        en_items = getter()
         deactivate()
-        for i, (uk, ru) in enumerate(zip(uk_items, ru_items)):
+        for i, (uk, ru, en) in enumerate(zip(uk_items, ru_items, en_items)):
             payloads.append(
                 {
                     "page_key": page_key,
@@ -250,10 +266,13 @@ def seed_payloads() -> list[dict]:
                     "sort_order": i,
                     "heading_uk": uk["title"],
                     "heading_ru": ru["title"],
+                    "heading_en": en["title"],
                     "subheading_uk": "",
                     "subheading_ru": "",
+                    "subheading_en": "",
                     "body_uk": _plain_to_html(uk.get("body", "")),
                     "body_ru": _plain_to_html(ru.get("body", "")),
+                    "body_en": _plain_to_html(en.get("body", "")),
                 }
             )
 
@@ -271,6 +290,8 @@ def seed_meta_payloads() -> list[dict]:
     ship_note_uk = hardcoded.shipping_note()
     activate("ru")
     ship_note_ru = hardcoded.shipping_note()
+    activate("en")
+    ship_note_en = hardcoded.shipping_note()
     deactivate()
 
     def steps_text(note: dict) -> str:
@@ -281,23 +302,31 @@ def seed_meta_payloads() -> list[dict]:
             "page_key": "shipping",
             "cta_title_uk": "Потрібна допомога із замовленням?",
             "cta_title_ru": "Нужна помощь с заказом?",
+            "cta_title_en": "Need help with an order?",
             "cta_text_uk": (
                 "Уточнимо доставку Новою Поштою, оплату Monobank або статус ТТН."
             ),
             "cta_text_ru": (
                 "Уточним доставку Новой Почтой, оплату Monobank или статус ТТН."
             ),
+            "cta_text_en": (
+                "We will clarify Nova Poshta delivery, Monobank payment, or the TTN status."
+            ),
             "note_title_uk": ship_note_uk["title"],
             "note_title_ru": ship_note_ru["title"],
+            "note_title_en": ship_note_en["title"],
             "note_steps_uk": steps_text(ship_note_uk),
             "note_steps_ru": steps_text(ship_note_ru),
+            "note_steps_en": steps_text(ship_note_en),
             "note_text_uk": "",
             "note_text_ru": "",
+            "note_text_en": "",
         },
         {
             "page_key": "returns",
             "cta_title_uk": "Є питання щодо повернення?",
             "cta_title_ru": "Есть вопрос по возврату?",
+            "cta_title_en": "Questions about a return?",
             "cta_text_uk": (
                 "Напишіть номер замовлення — розберемо брак, помилку "
                 "комплектації чи пошкодження в дорозі."
@@ -306,11 +335,16 @@ def seed_meta_payloads() -> list[dict]:
                 "Напишите номер заказа — разберём брак, ошибку комплектации "
                 "или повреждение в пути."
             ),
+            "cta_text_en": (
+                "Send your order number — we will look into a defect, a picking error, "
+                "or damage in transit."
+            ),
         },
         {
             "page_key": "privacy",
             "cta_title_uk": "Питання щодо даних?",
             "cta_title_ru": "Вопросы по данным?",
+            "cta_title_en": "Questions about your data?",
             "cta_text_uk": (
                 "Напишіть на hello@ogemed.ua або залиште заявку — відповімо "
                 "у робочі години."
@@ -319,16 +353,24 @@ def seed_meta_payloads() -> list[dict]:
                 "Напишите на hello@ogemed.ua или оставьте заявку — ответим "
                 "в рабочие часы."
             ),
+            "cta_text_en": (
+                "Write to hello@ogemed.ua or leave a request — we will reply during "
+                "business hours."
+            ),
         },
         {
             "page_key": "offer",
             "cta_title_uk": "Потрібні уточнення?",
             "cta_title_ru": "Нужны уточнения?",
+            "cta_title_en": "Need a clarification?",
             "cta_text_uk": (
                 "Щодо умов договору, доставки чи оплати — менеджер на звʼязку."
             ),
             "cta_text_ru": (
                 "По условиям договора, доставке или оплате — менеджер на связи."
+            ),
+            "cta_text_en": (
+                "For contract terms, delivery or payment — a manager is available."
             ),
         },
     ]
