@@ -1,12 +1,14 @@
 {% extends "admin/change_list.html" %}
-{% load i18n %}
+{% load static %}
 
-{% block object-tools-items %}
-<li>
-  <a href="{% url 'admin:catalog_product_import' %}" class="addlink">Масове додавання товарів</a>
-</li>
-<li>
-  <a href="{% url 'admin:catalog_product_import_template' %}">Завантажити шаблон</a>
-</li>
-{{ block.super }}
+{% block extrastyle %}
+    {{ block.super }}
+    <link rel="stylesheet" href="{% static 'css/admin/product_changelist_tools.css' %}">
+{% endblock %}
+
+{% block changelist_before %}
+    <div class="product-changelist-tools">
+        <a class="product-changelist-tools__link" href="{% url 'admin:catalog_product_import' %}">Масове додавання товарів</a>
+        <a class="product-changelist-tools__link product-changelist-tools__link--ghost" href="{% url 'admin:catalog_product_import_template' %}">Завантажити шаблон</a>
+    </div>
 {% endblock %}
