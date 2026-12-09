@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+from apps.core.mixins import pick_localized
 from django.templatetags.static import static
 from django.utils.translation import get_language, gettext_lazy as _
 
