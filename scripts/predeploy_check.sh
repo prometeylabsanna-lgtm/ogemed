@@ -41,7 +41,7 @@ check_pre() {
   local out rc bad
   out="$(run_isolated 'PYTHONDONTWRITEBYTECODE=1 pip install -q --target /tmp/pf pyflakes >/dev/null 2>&1; PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/pf python -m pyflakes apps config 2>&1; echo "PYFLAKES_RC=$?"')"
   rc=$?
-  bad="$(printf '%s\n' "$out" | grep -E "undefined name|syntax error|invalid syntax|unexpected (indent|EOF)" || true)"
+  bad="$(printf '%s\n' "$out" | grep -E "undefined name '|syntax error|invalid syntax|unexpected (indent|EOF)" || true)"
   if [[ -n "$bad" ]]; then
     echo "FAIL: pyflakes знайшов undefined name / синтаксичну помилку:"
     printf '%s\n' "$bad"
