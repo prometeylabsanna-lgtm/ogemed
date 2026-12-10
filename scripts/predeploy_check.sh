@@ -32,7 +32,7 @@ web_image() {
 
 # Одноразовий контейнер з образу web БЕЗ entrypoint (entrypoint робить migrate), з мережею лише для pip.
 run_isolated() {
-  docker run --rm \
+  docker run --rm --env-file "$ROOT/.env" \
     -e DATABASE_URL=sqlite:////tmp/predeploy.sqlite3 --entrypoint sh "$(web_image)" -c "$1"
 }
 
