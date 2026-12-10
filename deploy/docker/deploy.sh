@@ -81,6 +81,12 @@ fi
 echo "==> Building web image"
 "${COMPOSE[@]}" build web
 
+echo "==> Pre-deploy guard (pyflakes undefined names + manage.py check у новому образі)"
+if ! COMPOSE_FILES="${COMPOSE[*]:2}" bash "$ROOT/scripts/predeploy_check.sh" pre; then
+  echo "FATAL: pre-deploy guard не пройдено — деплой зупинено ДО заміни контейнерів"
+  exit 1
+fi
+
 echo "==> Starting stack"
 set +e
 "${COMPOSE[@]}" up -d
@@ -130,6 +136,12 @@ if [[ $_ok -eq 1 ]] || healthz_ok; then
 else
   echo "==> healthz not ready yet — logs:"
   "${COMPOSE[@]}" logs --tail=40 web nginx
+  exit 1
+fi
+
+echo "==> Post-deploy smoke (ключові URL)"
+if ! COMPOSE_FILES="${COMPOSE[*]:2}" bash "$ROOT/scripts/predeploy_check.sh" post; then
+  echo "FATAL: smoke після деплою не пройдено — перевір сайт і логи web"
   exit 1
 fi
 

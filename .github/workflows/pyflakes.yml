@@ -1,0 +1,26 @@
+name: pyflakes
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  undefined-names:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pyflakes
+        run: pip install pyflakes
+      - name: Fail on undefined names / syntax errors
+        run: |
+          set +e
+          out="$(python -m pyflakes apps config 2>&1)"
+          echo "$out"
+          if echo "$out" | grep -Eq "undefined name|syntax error|invalid syntax|unexpected (indent|EOF)"; then
+            echo "::error::pyflakes: undefined name або синтаксична помилка"
+            exit 1
+          fi
+          echo "OK: undefined names немає"
