@@ -23,24 +23,31 @@ MODE="${1:-all}"
 FAIL=0
 
 # Одноразовий контейнер з образу web БЕЗ entrypoint (entrypoint робить migrate) і без мережі.
+web_image() {
+  local img
+  img="$(docker compose "${CF[@]}" images -q web 2>/dev/null | head -1)"
+  [[ -z "$img" ]] && img="${WEB_IMAGE:-ogemed-web}"
+  printf '%s' "$img"
+}
+
+# Одноразовий контейнер з образу web БЕЗ entrypoint (entrypoint робить migrate), з мережею лише для pip.
 run_isolated() {
-  docker compose "${CF[@]}" run --rm --no-deps -T --network none \
-    -e DATABASE_URL=sqlite:////tmp/predeploy.sqlite3 --entrypoint sh web -c "$1"
+  docker run --rm \
+    -e DATABASE_URL=sqlite:////tmp/predeploy.sqlite3 --entrypoint sh "$(web_image)" -c "$1"
 }
 
 check_pre() {
   echo "==> [pre] pyflakes: undefined names"
-  local out rc
-  out="$(run_isolated 'pip install --user -q pyflakes >/dev/null 2>&1 || python -m pip install --user -q pyflakes >/dev/null 2>&1; python -m pyflakes apps config 2>&1')"
+  local out rc bad
+  out="$(run_isolated 'PYTHONDONTWRITEBYTECODE=1 pip install -q --target /tmp/pf pyflakes >/dev/null 2>&1; PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/pf python -m pyflakes apps config 2>&1; echo "PYFLAKES_RC=$?"')"
   rc=$?
-  local bad
   bad="$(printf '%s\n' "$out" | grep -E "undefined name|syntax error|invalid syntax|unexpected (indent|EOF)" || true)"
   if [[ -n "$bad" ]]; then
     echo "FAIL: pyflakes знайшов undefined name / синтаксичну помилку:"
     printf '%s\n' "$bad"
     FAIL=1
-  elif [[ $rc -ne 0 ]] && ! printf '%s\n' "$out" | grep -q "star imports"; then
-    echo "FAIL: pyflakes не запустився (rc=$rc):"
+  elif ! printf '%s\n' "$out" | grep -qE "PYFLAKES_RC=[01]$"; then
+    echo "FAIL: pyflakes не запустився:"
     printf '%s\n' "$out" | tail -5
     FAIL=1
   else
