@@ -24,10 +24,11 @@ FAIL=0
 
 # Одноразовий контейнер з образу web БЕЗ entrypoint (entrypoint робить migrate) і без мережі.
 web_image() {
+  # Тег щойно зібраного образу web (не образ старого запущеного контейнера).
   local img
-  img="$(docker compose "${CF[@]}" images -q web 2>/dev/null | head -1)"
+  img="$(docker compose "${CF[@]}" config --images 2>/dev/null | grep -E -- "-web$" | head -1)"
   [[ -z "$img" ]] && img="${WEB_IMAGE:-ogemed-web}"
-  printf '%s' "$img"
+  printf "%s" "$img"
 }
 
 # Одноразовий контейнер з образу web БЕЗ entrypoint (entrypoint робить migrate), з мережею лише для pip.
