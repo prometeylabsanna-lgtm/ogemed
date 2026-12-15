@@ -68,11 +68,30 @@ class Category(TimeStampedModel, SeoFieldsMixin, LocalizedCharMixin):
 
     def get_ancestors(self) -> list["Category"]:
         ancestors: list[Category] = []
+        # seen: захист від циклу parent (категорія сама собі батько) — інакше нескінченний цикл і 504.
+        seen = {self.pk}
         node = self.parent
-        while node is not None:
+        while node is not None and node.pk not in seen:
+            seen.add(node.pk)
             ancestors.insert(0, node)
             node = node.parent
         return ancestors
+
+    def clean(self) -> None:
+        super().clean()
+        # Не можна обрати себе або власного нащадка батьківською категорією.
+        if self.pk and self.parent_id:
+            seen = {self.pk}
+            node = self.parent
+            while node is not None:
+                if node.pk in seen:
+                    from django.core.exceptions import ValidationError
+
+                    raise ValidationError(
+                        {"parent": _("Категорія не може бути батьківською для самої себе або свого нащадка.")}
+                    )
+                seen.add(node.pk)
+                node = node.parent
 
 
 class Brand(TimeStampedModel, SeoFieldsMixin, LocalizedCharMixin):
