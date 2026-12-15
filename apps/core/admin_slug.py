@@ -184,6 +184,12 @@ class SlugLockAdminMixin:
                     cleaned[mixin.slug_field_name] = current
                     return cleaned
                 self.instance._auto_slug = True
+                existing = (getattr(self.instance, mixin.slug_field_name, "") or "").strip()
+                if self.instance.pk and existing:
+                    # Slug захищений: URL існуючого об'єкта не змінюємо при кожному збереженні
+                    # (раніше slug перегенеровувався у «<назва>-<pk>» і ламав індексовані адреси).
+                    cleaned[mixin.slug_field_name] = existing
+                    return cleaned
                 scope = None
                 if callable(mixin.slug_scope_from_instance):
                     scope = mixin.slug_scope_from_instance(self.instance, cleaned)

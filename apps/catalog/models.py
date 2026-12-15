@@ -676,3 +676,31 @@ __all__ = [
     "ProductQuerySet",
     "ProductVariant",
 ]
+
+
+class SlugRedirect(models.Model):
+    """Історія slug: старий URL → поточний об'єкт (301). Заповнюється автоматично при зміні slug."""
+
+    class Kind(models.TextChoices):
+        PRODUCT = "product", "Товар"
+        CATEGORY = "category", "Категорія"
+        BRAND = "brand", "Бренд"
+
+    kind = models.CharField(max_length=16, choices=Kind.choices)
+    old_slug = models.SlugField(max_length=160)
+    # Посилаємось на об'єкт, а не на новий slug: подальші перейменування не створюють ланцюжків редиректів.
+    object_id = models.PositiveBigIntegerField(null=True, blank=True)
+    # Для вилучених сторінок без аналога: куди вести (наприклад, /katalog/).
+    target_path = models.CharField(max_length=255, blank=True)
+    note = models.CharField(max_length=200, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        verbose_name = "Редирект slug"
+        verbose_name_plural = "Редиректи slug"
+        constraints = [
+            models.UniqueConstraint(fields=["kind", "old_slug"], name="uniq_slugredirect_kind_old"),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.kind}: {self.old_slug} → #{self.object_id or self.target_path}"
